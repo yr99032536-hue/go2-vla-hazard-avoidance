@@ -1,6 +1,10 @@
 import os
 import tarfile
-import paramiko
+
+if __package__:
+    from .jetson_ssh import connect, make_client
+else:
+    from jetson_ssh import connect, make_client
 
 local_sdk_dir = "/home/iy/miniconda3/envs/lerobot/lib/python3.12/site-packages/scservo_sdk"
 local_tar_path = "/tmp/scservo_sdk.tar.gz"
@@ -14,12 +18,11 @@ except Exception as e:
     print("Compression Failed:", str(e))
     exit(1)
 
-ssh = paramiko.SSHClient()
-ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+ssh = make_client()
 
 try:
-    print("Connecting to Go2 Jetson (192.168.123.18)...")
-    ssh.connect('192.168.123.18', username='unitree', password='123', timeout=5)
+    print("Connecting to Go2 Jetson...")
+    connect(ssh)
     
     print("Uploading scservo_sdk tarball to Jetson via SFTP...")
     sftp = ssh.open_sftp()
@@ -43,6 +46,7 @@ try:
     
 except Exception as e:
     print("Jetson SSH Deploy Failed:", str(e))
+    raise SystemExit(1)
 finally:
     ssh.close()
     if os.path.exists(local_tar_path):

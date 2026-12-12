@@ -1,6 +1,10 @@
 import os
 import tarfile
-import paramiko
+
+if __package__:
+    from .jetson_ssh import connect, make_client
+else:
+    from jetson_ssh import connect, make_client
 
 # 1. PC 본체에서 LeRobot src 폴더를 tar.gz로 압축
 local_src_dir = "/home/iy/Isaac/Robotics/lerobot/lerobot/src"
@@ -16,12 +20,11 @@ except Exception as e:
     exit(1)
 
 # 2. SFTP를 통해 Go2 Jetson으로 압축파일 전송
-ssh = paramiko.SSHClient()
-ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+ssh = make_client()
 
 try:
-    print(">>> Connecting to Go2 Jetson (192.168.123.18)...")
-    ssh.connect('192.168.123.18', username='unitree', password='123', timeout=5)
+    print(">>> Connecting to Go2 Jetson...")
+    connect(ssh)
     
     print(">>> Uploading LeRobot src tarball to Jetson via SFTP...")
     sftp = ssh.open_sftp()
@@ -47,6 +50,7 @@ try:
     
 except Exception as e:
     print("Jetson SSH Deploy Failed:", str(e))
+    raise SystemExit(1)
 finally:
     ssh.close()
     if os.path.exists(local_tar_path):

@@ -1,15 +1,13 @@
-import paramiko
+if __package__:
+    from .jetson_ssh import connect, make_client
+else:
+    from jetson_ssh import connect, make_client
 
-jetson_ip = "192.168.123.18"
-jetson_user = "unitree"
-jetson_pass = "123"
-
-ssh = paramiko.SSHClient()
-ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+ssh = make_client()
 
 try:
     print("Connecting to Jetson to install dependencies...")
-    ssh.connect(jetson_ip, username=jetson_user, password=jetson_pass)
+    connect(ssh)
     
     # 르로봇을 완전히 설치하면 종속성(draccus, einops 등)이 모두 해결됩니다.
     command = "pip3 install draccus"
@@ -27,5 +25,6 @@ try:
         
 except Exception as e:
     print(f"Error: {e}")
+    raise SystemExit(1)
 finally:
     ssh.close()
