@@ -17,8 +17,8 @@ def connect(client):
     host = os.environ.get("JETSON_HOST", "").strip()
     if not host:
         raise ValueError("Set JETSON_HOST to the verified Jetson hostname or IP.")
-    # The upload destinations in these scripts are under /home/unitree.
-    options = {"username": "unitree", "timeout": 5}
+    user = os.environ.get("JETSON_USER", "").strip() or "unitree"
+    options = {"username": user, "timeout": 5}
     if os.environ.get("JETSON_ASK_PASSWORD") == "1":
         options["password"] = getpass("Jetson SSH password: ")
     client.connect(host, **options)

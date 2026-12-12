@@ -71,6 +71,30 @@ python3 robot_models/src/sim/generate_binary_tree_hazard_map.py --hazard-pattern
 - [SmolVLA 추론 실행기](robot_models/soarm_nbv/smolvla_hazard_policy_runner.py)
 - [Isaac Sim 로봇 실행 코드](robot_models/src/sim/go2_soarm.py)
 
+## 내 PC에 맞게 경로 설정하기
+
+저장소 내부 경로는 실행 스크립트의 위치에서 찾는다. 다른 폴더에 설치한 경우에만 환경변수를 지정한다. 경로에 공백이 있으면 `export GO2_DATA_ROOT="$HOME/Go2 실험"`처럼 따옴표로 묶는다.
+
+| 환경변수 | 기본 위치 |
+|---|---|
+| `ROBOT_MODELS_ROOT` | 저장소의 `robot_models` |
+| `GO2_DATA_ROOT` | 저장소의 `data` |
+| `GO2_POLICY_PATH` | `robot_models/checkpoints/go2_flat/exported/policy.pt` |
+| `GO2_POLICY_SOURCE_CHECKPOINT` | `robot_models/checkpoints/go2_flat/model_12999.pt` |
+| `BINARY_TREE_SMOLVLA_POLICY_PATH` | `robot_models/checkpoints/hazard/pretrained_model` |
+| `ISAAC_ENV` | `~/miniconda3/envs/isaacsim-5.1` |
+| `LEROBOT_PYTHON` | `$LEROBOT_ENV/bin/python`. VLA 실행기의 기본 환경은 `~/miniconda3/envs/lerobot` |
+| `ISAAC_INTERFACE_ROOT` | `framework/install_isaac311/go2_active_slam_interfaces` |
+| `ROS_HUMBLE_SETUP` | `/opt/ros/humble/setup.bash` |
+
+저장소 루트에서 다음 명령을 실행하면 ROS, Isaac Sim, 모델을 시작하지 않고 필요한 파일과 디렉터리가 있는지 확인한다. 누락된 항목이 있으면 경로를 출력하고 종료 코드 2를 반환한다. 패키지 임포트나 모델 호환성은 실제 실행에서 확인한다.
+
+```bash
+BINARY_TREE_VLA_ARM_POLICY=1 ./framework/scripts/run_binary_tree_vision_demo.sh --check
+```
+
+반복해서 쓰는 환경변수는 저장소 루트의 `paths.local.sh`에 필요한 `export` 문만 작성한 후 직접 `source ./paths.local.sh`로 불러온다. 이 파일은 Git에서 제외된다.
+
 ## Isaac Sim에서 VLA 평가하기
 
 원 실험의 환경은 Isaac Sim 5.1, Isaac Lab, ROS 2 Humble, LeRobot이다. 아래 항목은 별도로 준비해야 한다.
@@ -82,7 +106,7 @@ python3 robot_models/src/sim/generate_binary_tree_hazard_map.py --hazard-pattern
 저장소 루트에서 시작해 `/path/to/` 부분을 실제 경로로 바꾼다. 외부 로봇 작업 폴더를 쓰는 경우 `ROBOT_MODELS_ROOT`에 `src/sim`, `soarm_nbv`, `assets`를 포함한 경로를 지정한다.
 
 ```bash
-source /opt/ros/humble/setup.bash
+source "${ROS_HUMBLE_SETUP:-/opt/ros/humble/setup.bash}"
 cd framework
 colcon build --packages-select go2_active_slam_interfaces go2_active_slam
 
@@ -99,6 +123,13 @@ BINARY_TREE_VLA_ARM_POLICY=1 BINARY_TREE_MANUAL_ARM_TELEOP=0 \
 ```
 
 [실행 스크립트](framework/scripts/run_binary_tree_vision_demo.sh)는 모드를 지정하지 않으면 수동 조작으로 시작한다. VLA 평가에는 위와 같이 모델 사용을 켜고 수동 조작을 끈다. 시뮬레이션에는 Jetson 배포가 필요하지 않다.
+
+## 별도 실험 도구
+
+- 학습과 데이터 변환은 `LEROBOT_ENV` 또는 `LEROBOT_PYTHON`으로 실행 환경을 지정한다. LeRobot 소스 체크아웃을 쓴다면 `LEROBOT_SRC`에 `src` 폴더를 지정한다.
+- 오프라인 재생 평가는 `eval_hazard_policy_offline.py`에 `--policy-path`와 `--source`를 전달한다.
+- RTAB-Map 및 창고 NBV 실험에는 저장소에 포함되지 않은 `run_warehouse_rtabmap.sh`, `generate_cluttered_warehouse.py` 등의 별도 파일이 필요하다. 위의 영상 기반 VLA 실행기는 이 파일을 사용하지 않는다.
+- 실제 Jetson에 파일을 전송할 때는 [별도 설정 안내](robot_models/soarm_nbv/jetson_tools/README.md)를 확인한다.
 
 ## 참고 자료
 

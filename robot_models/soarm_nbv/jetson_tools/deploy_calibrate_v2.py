@@ -1,10 +1,12 @@
+from pathlib import Path
+
 if __package__:
     from .jetson_ssh import connect, make_client
 else:
     from jetson_ssh import connect, make_client
 
-local_path = "/home/iy/.gemini/antigravity/brain/c61d9736-1ad8-4f87-b997-8e9454979fdc/scratch/calibrate_follower_v2.py"
-remote_path = "/home/unitree/calibrate_follower_v2.py"
+local_path = str(Path(__file__).resolve().with_name("calibrate_follower_v2.py"))
+remote_path = "calibrate_follower_v2.py"
 
 ssh = make_client()
 

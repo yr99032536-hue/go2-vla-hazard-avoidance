@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import hashlib
 import hmac
 from pathlib import Path
@@ -8,7 +9,7 @@ import sys
 import pytest
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
-ROBOT_MODELS = Path("/home/iy/Isaac/Robotics/robot_models")
+ROBOT_MODELS = Path(os.environ.get("ROBOT_MODELS_ROOT", Path(__file__).resolve().parents[4] / "robot_models"))
 sys.path.insert(0, str(PACKAGE_ROOT))
 
 from go2_active_slam_protocol import (  # noqa: E402

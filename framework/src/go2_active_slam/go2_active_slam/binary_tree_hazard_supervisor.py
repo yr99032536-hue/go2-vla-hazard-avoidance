@@ -29,9 +29,8 @@ from .tmaze_supervisor import (
 
 
 DEFAULT_LAYOUT = Path(
-    "/home/iy/Isaac/Robotics/robot_models/assets/usd/"
-    "binary_tree_hazard/binary_tree_hazard_layout.json"
-)
+    os.environ.get("ROBOT_MODELS_ROOT", Path(__file__).resolve().parents[4] / "robot_models")
+) / "assets/usd/binary_tree_hazard/binary_tree_hazard_layout.json"
 BRANCH_SIDES = ("left", "right")
 ALLEY_CASE_NONE = "none"
 ALLEY_CASE_LEFT_ONLY = "left_only"

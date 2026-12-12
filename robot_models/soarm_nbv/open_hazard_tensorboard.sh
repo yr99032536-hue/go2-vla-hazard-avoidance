@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-tensorboard_bin="/home/iy/miniconda3/envs/isaacsim-5.1/bin/tensorboard"
-log_dir="${HAZARD_TENSORBOARD_LOGDIR:-/home/iy/Isaac/Robotics/data/tensorboard/binary_tree_hazard_102_v1}"
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "$script_dir/paths.sh"
+tensorboard_bin="${TENSORBOARD_BIN:-tensorboard}"
+log_dir="${HAZARD_TENSORBOARD_LOGDIR:-$GO2_DATA_ROOT/tensorboard/binary_tree_hazard_102_v1}"
 host="${HAZARD_TENSORBOARD_HOST:-127.0.0.1}"
 port="${HAZARD_TENSORBOARD_PORT:-6006}"
 server_log="$log_dir/tensorboard_server.log"

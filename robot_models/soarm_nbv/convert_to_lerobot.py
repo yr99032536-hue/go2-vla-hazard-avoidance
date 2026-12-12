@@ -18,8 +18,8 @@ Reads the directory structure produced by nbv_collect.py:
 And writes a LeRobot v3.0 dataset to --repo-dir.
 
 Run with lerobot conda env:
-    /home/iy/miniconda3/envs/lerobot/bin/python \\
-        /home/iy/Isaac/Robotics/robot_models/soarm_nbv/convert_to_lerobot.py \\
+    python \\
+        robot_models/soarm_nbv/convert_to_lerobot.py \\
         --src ~/Isaac/Robotics/data/nbv_collect \\
         --repo-id local/nbv_soarm_collect \\
         --out-dir ~/Isaac/Robotics/data/nbv_lerobot
@@ -27,6 +27,7 @@ Run with lerobot conda env:
 
 from __future__ import annotations
 
+import os
 import argparse
 import json
 import sys
@@ -35,8 +36,8 @@ from pathlib import Path
 import numpy as np
 
 # LeRobot source path
-_LEROBOT_SRC = "/home/iy/Isaac/lerobot/src"
-if _LEROBOT_SRC not in sys.path:
+_LEROBOT_SRC = os.environ.get("LEROBOT_SRC")
+if _LEROBOT_SRC and _LEROBOT_SRC not in sys.path:
     sys.path.insert(0, _LEROBOT_SRC)
 
 from lerobot.datasets.lerobot_dataset import LeRobotDataset

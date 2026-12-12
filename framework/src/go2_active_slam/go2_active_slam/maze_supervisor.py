@@ -27,7 +27,7 @@ from go2_active_slam_interfaces.action import ApplyArmTrajectory
 from .supervisor_node import GapArmSupervisor
 
 
-DEFAULT_MAZE_USD = "/home/iy/Isaac/Robotics/robot_models/assets/usd/gjc_maze/maze.usda"
+DEFAULT_MAZE_USD = str(Path(os.environ.get("ROBOT_MODELS_ROOT", Path(__file__).resolve().parents[4] / "robot_models")) / "assets/usd/gjc_maze/maze.usda")
 _WALL_PATTERN = re.compile(
     r'def Cube "r(\d{2})_c(\d{2})_(north|east|south|west)(?:_boundary)?"'
 )

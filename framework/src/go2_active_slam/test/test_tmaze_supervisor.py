@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import numpy as np
@@ -246,7 +247,8 @@ def test_motion_truth_allows_gui_callback_jitter_but_still_bounds_stale_odom():
 
 def test_maze_asset_declares_repeated_junctions_and_hazard():
     asset = Path(
-        "/home/iy/Isaac/Robotics/robot_models/assets/usd/t_junction_maze/t_junction_maze.usda"
+        Path(os.environ.get("ROBOT_MODELS_ROOT", Path(__file__).resolve().parents[4] / "robot_models"))
+        / "assets/usd/t_junction_maze/t_junction_maze.usda"
     ).read_text(encoding="utf-8")
     for junction in range(1, 7):
         assert f'"Junction{junction}StemWall"' in asset
@@ -254,8 +256,7 @@ def test_maze_asset_declares_repeated_junctions_and_hazard():
     for pocket in ("PocketAEndWall", "PocketBEndWall", "PocketCEndWall", "PocketDEndWall"):
         assert f'"{pocket}"' in asset
     assert "ROUTE_SEGMENTS" in Path(
-        "/home/iy/Isaac/Go2_Intelligence_Framework/src/go2_active_slam/go2_active_slam/"
-        "tmaze_supervisor.py"
+        Path(__file__).resolve().parents[1] / "go2_active_slam/tmaze_supervisor.py"
     ).read_text(encoding="utf-8")
     for hazard in ("HazardRedBlockA", "HazardRedDrumB", "HazardRedBlockC"):
         assert f'"{hazard}"' in asset

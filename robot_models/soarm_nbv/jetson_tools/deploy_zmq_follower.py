@@ -1,3 +1,4 @@
+from pathlib import Path
 import os
 
 if __package__:
@@ -5,8 +6,8 @@ if __package__:
 else:
     from jetson_ssh import connect, make_client
 
-local_file = "/home/iy/robot_models/soarm_nbv/jetson_tools/zmq_arm_follower.py"
-remote_file = "/home/unitree/zmq_arm_follower.py"
+local_file = str(Path(__file__).resolve().with_name("zmq_arm_follower.py"))
+remote_file = "zmq_arm_follower.py"
 
 ssh = make_client()
 

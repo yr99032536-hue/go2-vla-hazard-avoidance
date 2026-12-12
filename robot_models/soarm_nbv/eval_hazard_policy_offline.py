@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 import argparse
 import json
 import sys
@@ -12,7 +13,7 @@ import numpy as np
 from PIL import Image
 
 ROBOT_MODELS_ROOT = Path(__file__).resolve().parents[1]
-for import_root in (ROBOT_MODELS_ROOT, Path("/home/iy/Isaac/lerobot/src")):
+for import_root in (ROBOT_MODELS_ROOT, Path(os.environ.get("LEROBOT_SRC", Path(__file__).resolve().parents[2] / "lerobot/src")).expanduser()):
     if import_root.is_dir() and str(import_root) not in sys.path:
         sys.path.insert(0, str(import_root))
 
@@ -148,18 +149,12 @@ def main() -> None:
     parser.add_argument(
         "--policy-path",
         type=Path,
-        default=Path(
-            "/home/iy/Isaac/Robotics/data/smolvla_runs/binary_tree_hazard_102_v1/"
-            "checkpoints/020000/pretrained_model"
-        ),
+        required=True,
     )
     parser.add_argument(
         "--source",
         type=Path,
-        default=Path(
-            "/home/iy/Isaac/Robotics/data/binary_tree_vision/seed_047/"
-            "20260904_nbv_teacher_102_v11/nbv_teacher_demos"
-        ),
+        required=True,
     )
     parser.add_argument("--episodes", default="78,79,80")
     parser.add_argument("--device", default="cuda")

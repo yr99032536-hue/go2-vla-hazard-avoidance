@@ -7,7 +7,10 @@ else:
     from jetson_ssh import connect, make_client
 
 # 1. PC 본체에서 LeRobot src 폴더를 tar.gz로 압축
-local_src_dir = "/home/iy/Isaac/Robotics/lerobot/lerobot/src"
+if not os.path.isdir(os.environ.get("LEROBOT_SRC", "")):
+    raise SystemExit("Set LEROBOT_SRC to an existing local dir path.")
+
+local_src_dir = os.environ["LEROBOT_SRC"]
 local_tar_path = "/tmp/lerobot_src.tar.gz"
 
 print(">>> Compressing PC's LeRobot src folder...")
@@ -28,23 +31,23 @@ try:
     
     print(">>> Uploading LeRobot src tarball to Jetson via SFTP...")
     sftp = ssh.open_sftp()
-    sftp.put(local_tar_path, '/home/unitree/lerobot_src.tar.gz')
+    sftp.put(local_tar_path, 'lerobot_src.tar.gz')
     sftp.close()
     print(">>> Upload completed.")
     
     # 3. Jetson에서 압축 풀기 및 정리
     print(">>> Extracting LeRobot src on Jetson...")
-    ssh.exec_command("mkdir -p /home/unitree/lerobot")
+    ssh.exec_command("mkdir -p lerobot")
     stdin, stdout, stderr = ssh.exec_command(
-        "tar -xzf /home/unitree/lerobot_src.tar.gz -C /home/unitree/lerobot && rm /home/unitree/lerobot_src.tar.gz"
+        "tar -xzf lerobot_src.tar.gz -C lerobot && rm lerobot_src.tar.gz"
     )
     print(stdout.read().decode().strip())
     print(stderr.read().decode().strip())
     
-    # 4. 검증: Jetson에 /home/unitree/lerobot/src 가 잘 들어왔는지 확인
-    stdin, stdout, stderr = ssh.exec_command("ls -la /home/unitree/lerobot/src")
+    # 4. 검증: Jetson에 lerobot/src 가 잘 들어왔는지 확인
+    stdin, stdout, stderr = ssh.exec_command("ls -la lerobot/src")
     ls_out = stdout.read().decode().strip()
-    print(">>> Verification /home/unitree/lerobot/src content:")
+    print(">>> Verification lerobot/src content:")
     print(ls_out)
     print(">>> LeRobot deployment to Go2 Jetson completed successfully!")
     

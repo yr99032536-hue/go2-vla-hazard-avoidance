@@ -1,3 +1,4 @@
+from pathlib import Path
 import os
 
 if __package__:
@@ -6,8 +7,8 @@ else:
     from jetson_ssh import connect, make_client
 
 files_to_upload = [
-    ("/home/iy/robot_models/soarm_nbv/jetson_tools/zmq_arm_follower.py", "/home/unitree/zmq_arm_follower.py"),
-    ("/home/iy/robot_models/soarm_nbv/jetson_tools/calibrate_follower_v2.py", "/home/unitree/calibrate_follower_v2.py")
+    (str(Path(__file__).resolve().with_name("zmq_arm_follower.py")), "zmq_arm_follower.py"),
+    (str(Path(__file__).resolve().with_name("calibrate_follower_v2.py")), "calibrate_follower_v2.py")
 ]
 
 ssh = make_client()

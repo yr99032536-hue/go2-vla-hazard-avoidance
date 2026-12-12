@@ -12,8 +12,8 @@ import time
 
 from soarm_nbv.audit_random_hazard_eval import audit
 
-FRAMEWORK = Path('/home/iy/Isaac/Go2_Intelligence_Framework')
-POLICY = '/home/iy/Isaac/Robotics/data/smolvla_runs/binary_tree_hazard_102_v2/checkpoints/020000/pretrained_model'
+FRAMEWORK = Path(os.environ.get("FRAMEWORK_ROOT", Path(__file__).resolve().parents[2] / "framework")).expanduser()
+POLICY = os.environ.get("BINARY_TREE_SMOLVLA_POLICY_PATH", str(Path(__file__).resolve().parents[1] / "checkpoints/hazard/pretrained_model"))
 PROCESS_PATTERN = r'go2_soarm.py|run_active_slam_.*ros2.sh|run_binary_tree_.*demo.sh|smolvla_hazard_policy_runner.py|binary_tree_hazard_supervisor|rtabmap|rviz2|leader_bridge_7dof.py'
 child = None
 

@@ -9,8 +9,9 @@ fi
 dataset_repo_id="$1"
 output_dir="$2"
 shift 2
-lerobot_env="/home/iy/miniconda3/envs/lerobot"
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "$script_dir/paths.sh"
+lerobot_env="$LEROBOT_ENV"
 
 # scipy/transformers requires the newer C++ runtime installed in this env.
 export LD_LIBRARY_PATH="$lerobot_env/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
@@ -21,9 +22,9 @@ if [[ -n "${NBV_DATASET_ROOT:-}" ]]; then
   verify_args+=(--root "$NBV_DATASET_ROOT")
   dataset_root_args+=(--dataset.root="$NBV_DATASET_ROOT")
 fi
-"$lerobot_env/bin/python" "$script_dir/verify_nbv_lerobot_dataset.py" "${verify_args[@]}"
+"$LEROBOT_PYTHON" "$script_dir/verify_nbv_lerobot_dataset.py" "${verify_args[@]}"
 
-exec "$lerobot_env/bin/lerobot-train" \
+exec "${LEROBOT_TRAIN:-$lerobot_env/bin/lerobot-train}" \
   --policy.path=lerobot/smolvla_base \
   --dataset.repo_id="$dataset_repo_id" \
   "${dataset_root_args[@]}" \

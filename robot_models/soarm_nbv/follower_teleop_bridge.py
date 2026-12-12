@@ -18,7 +18,7 @@ SOARM_JOINT_ORDER = (
 )
 
 # 젯슨 내부의 르로봇 경로 (Jetson specific)
-LEROBOT_SRC = Path("/home/unitree/lerobot/src")
+LEROBOT_SRC = Path.home() / "lerobot/src"
 if str(LEROBOT_SRC) not in sys.path:
     sys.path.insert(0, str(LEROBOT_SRC))
 

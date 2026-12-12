@@ -1,4 +1,5 @@
 """STS3215 그리퍼 모터 상태 진단."""
+import os
 import sys
 import time
 from pathlib import Path
@@ -7,8 +8,8 @@ ROBOT_MODELS_ROOT = Path(__file__).resolve().parents[1]
 if str(ROBOT_MODELS_ROOT) not in sys.path:
     sys.path.insert(0, str(ROBOT_MODELS_ROOT))
 
-LEROBOT_SRC = Path("/home/iy/Isaac/lerobot/src")
-if str(LEROBOT_SRC) not in sys.path:
+LEROBOT_SRC = Path(os.environ.get("LEROBOT_SRC", Path(__file__).resolve().parents[2] / "lerobot/src")).expanduser()
+if LEROBOT_SRC.is_dir() and str(LEROBOT_SRC) not in sys.path:
     sys.path.insert(0, str(LEROBOT_SRC))
 
 from lerobot.teleoperators.so_leader import SO101Leader
@@ -16,7 +17,7 @@ from lerobot.teleoperators.so_leader.config_so_leader import SOLeaderTeleopConfi
 
 PORT = "/dev/ttyACM0"
 LEADER_ID = "teleop_leader_v1"
-CALIB_DIR = "/home/iy/lerobot/calibration/teleoperators/so_leader"
+CALIB_DIR = os.environ.get("LEADER_CALIBRATION_DIR", os.path.expanduser("~/lerobot/calibration/teleoperators/so_leader"))
 
 
 def safe_read(bus, name):

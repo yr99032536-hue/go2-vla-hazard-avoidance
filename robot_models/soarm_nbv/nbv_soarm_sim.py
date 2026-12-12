@@ -52,7 +52,7 @@ from isaaclab.sim.views import XformPrimView  # noqa: E402
 from isaaclab.utils import configclass, math as math_utils  # noqa: E402
 
 
-SO101_URDF = "/home/iy/robot_models/SO-ARM100/Simulation/SO101/so101_new_calib.urdf"
+SO101_URDF = os.environ.get("SO101_URDF", os.path.join(ROBOT_MODELS_DIR, "SO-ARM100/Simulation/SO101/so101_new_calib.urdf"))
 
 
 @configclass

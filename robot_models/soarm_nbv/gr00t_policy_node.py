@@ -3,19 +3,20 @@
 Run in dry-run mode to test transport without loading GR00T:
 
 ```bash
-/home/iy/miniconda3/envs/openvla/bin/python -m soarm_nbv.gr00t_policy_node --dry-run
+python -m soarm_nbv.gr00t_policy_node --dry-run
 ```
 """
 
 from __future__ import annotations
 
+from pathlib import Path
 import argparse
 import json
 import os
 import sys
 import time
 
-os.environ.setdefault("CUDA_HOME", "/home/iy/miniconda3/envs/openvla")
+os.environ.setdefault("CUDA_HOME", sys.prefix)
 os.environ["PATH"] = f"{os.environ['CUDA_HOME']}/bin:" + os.environ.get("PATH", "")
 os.environ["LD_LIBRARY_PATH"] = f"{os.environ['CUDA_HOME']}/lib:" + os.environ.get("LD_LIBRARY_PATH", "")
 os.environ.setdefault("TORCH_COMPILE_DISABLE", "1")
@@ -32,9 +33,9 @@ from soarm_nbv.adapter import (
 from soarm_nbv.zmq_bridge import ActionPublisher, ObservationSubscriber, ZmqEndpointConfig
 
 
-DEFAULT_GR00T_REPO = "/home/iy/Isaac/Robotics/Isaac-GR00T"
-DEFAULT_GR00T_N1_5_REPO = "/home/iy/Isaac/Robotics/Isaac-GR00T-n1.5"
-DEFAULT_MODEL_PATH = "/home/iy/Isaac/Robotics/Isaac-GR00T/checkpoints/SO_ARM_Starter_Gr00t"
+DEFAULT_GR00T_REPO = os.environ.get("GROOT_REPO", str(Path(__file__).resolve().parents[2] / "Isaac-GR00T"))
+DEFAULT_GR00T_N1_5_REPO = os.environ.get("GROOT_N15_REPO", str(Path(__file__).resolve().parents[2] / "Isaac-GR00T-n1.5"))
+DEFAULT_MODEL_PATH = os.path.join(DEFAULT_GR00T_REPO, "checkpoints/SO_ARM_Starter_Gr00t")
 
 
 class DryRunPolicy:

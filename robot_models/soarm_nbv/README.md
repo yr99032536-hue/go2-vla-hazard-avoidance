@@ -43,7 +43,7 @@ gr00t_n1_5`. The main local Isaac-GR00T checkout is N1.6-oriented, so the
 N1.5-compatible worktree is used for this checkpoint:
 
 ```text
-/home/iy/Isaac/Robotics/Isaac-GR00T-n1.5
+export GROOT_N15_REPO="/path/to/Isaac-GR00T-n1.5"
 ```
 
 The SO_ARM checkpoint and the local `n1.5-release` tag differ by one action-head

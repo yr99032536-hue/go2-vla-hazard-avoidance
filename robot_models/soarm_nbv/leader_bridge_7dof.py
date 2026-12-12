@@ -11,6 +11,7 @@ channel so the legacy six-float action payload stays policy-compatible.
 """
 from __future__ import annotations
 
+from pathlib import Path
 import argparse
 import struct
 import sys
@@ -24,7 +25,7 @@ import zmq
 from scservo_sdk import PortHandler, PacketHandler
 
 # ZMQ bridge protocol
-_ROBOT_MODELS = "/home/iy/Isaac/Robotics/robot_models"
+_ROBOT_MODELS = str(Path(__file__).resolve().parents[1])
 if _ROBOT_MODELS not in sys.path:
     sys.path.insert(0, _ROBOT_MODELS)
 from soarm_nbv.zmq_bridge import ActionPublisher, SoArmAction, ZmqEndpointConfig

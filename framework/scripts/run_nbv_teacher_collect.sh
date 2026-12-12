@@ -2,8 +2,15 @@
 set -eo pipefail
 
 source /opt/ros/humble/setup.bash
-framework_root="/home/iy/Isaac/Go2_Intelligence_Framework"
-robot_models_root="/home/iy/Isaac/Robotics/robot_models"
+framework_root="${FRAMEWORK_ROOT:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)}"
+export GO2_DATA_ROOT="${GO2_DATA_ROOT:-$framework_root/../data}"
+robot_models_root="${ROBOT_MODELS_ROOT:-$framework_root/../robot_models}"
+for required in "$framework_root/scripts/run_warehouse_rtabmap.sh" "$robot_models_root/src/sim/generate_cluttered_warehouse.py"; do
+  if [[ ! -f "$required" ]]; then
+    printf 'Missing external NBV dependency: %s\n' "$required" >&2
+    exit 2
+  fi
+done
 source "$framework_root/install/setup.bash"
 set -u
 
@@ -27,7 +34,7 @@ warehouse_usd="${WAREHOUSE_USD:-$robot_models_root/assets/usd/warehouse_cluttere
 warehouse_seed="${WAREHOUSE_SEED:-47}"
 export WAREHOUSE_SEED="$warehouse_seed"
 lap_index="${NBV_TEACHER_LAP_INDEX:-0}"
-experiment_root="${NBV_EXPERIMENT_ROOT:-/home/iy/Isaac/Robotics/data/active_mapping_ab/seed_$(printf '%03d' "$warehouse_seed")/arm_front_wrist_nbv/lap_$(printf '%03d' "$lap_index")}"
+experiment_root="${NBV_EXPERIMENT_ROOT:-$GO2_DATA_ROOT/active_mapping_ab/seed_$(printf '%03d' "$warehouse_seed")/arm_front_wrist_nbv/lap_$(printf '%03d' "$lap_index")}"
 mkdir -p "$experiment_root"
 secret_path="$(mktemp /tmp/nbv_teacher_secret.XXXXXX)"
 run_log="${NBV_TEACHER_RUN_LOG:-$experiment_root/simulator.log}"
@@ -59,8 +66,8 @@ export WAREHOUSE_USD="$warehouse_usd"
 export HEADLESS=0
 export RVIZ="${RVIZ:-0}"
 export EXIT_ON_ROUTE_COMPLETE=0
-export GO2_POLICY_PATH="${GO2_POLICY_PATH:-/home/iy/Isaac/IsaacLab/logs/rsl_rl/unitree_go2_so101_7motor_reversed_rough_walking/resume_12000_to_20000/exported/policy.pt}"
-export GO2_POLICY_SOURCE_CHECKPOINT="${GO2_POLICY_SOURCE_CHECKPOINT:-/home/iy/Isaac/IsaacLab/logs/rsl_rl/unitree_go2_so101_7motor_reversed_rough_walking/resume_12000_to_20000/model_19750.pt}"
+export GO2_POLICY_PATH="${GO2_POLICY_PATH:-$robot_models_root/checkpoints/go2_rough/exported/policy.pt}"
+export GO2_POLICY_SOURCE_CHECKPOINT="${GO2_POLICY_SOURCE_CHECKPOINT:-$robot_models_root/checkpoints/go2_rough/model_19750.pt}"
 export GO2_POLICY_OBS_MODE="${GO2_POLICY_OBS_MODE:-flat}"
 export NBV_TEACHER_OUT="${NBV_TEACHER_OUT:-$experiment_root/teacher_dataset}"
 export NBV_TEACHER_SAFETY_MAX_EVENTS="${NBV_TEACHER_SAFETY_MAX_EVENTS:-${NBV_TEACHER_EPISODES:-12}}"
@@ -81,7 +88,7 @@ export ACTIVE_ARM_AUTHORIZATION_TTL_S="${ACTIVE_ARM_AUTHORIZATION_TTL_S:-10.0}"
 export ACTIVE_ARM_AUTHORIZATION_TTL_MAX_S="${ACTIVE_ARM_AUTHORIZATION_TTL_MAX_S:-10.0}"
 export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 
-"/home/iy/miniconda3/envs/isaacsim-5.1/bin/python" \
+"${ISAAC_ENV:-$HOME/miniconda3/envs/isaacsim-5.1}/bin/python" \
   "$robot_models_root/src/sim/verify_go2_policy_abi.py" \
   --policy "$GO2_POLICY_PATH" \
   --source-checkpoint "$GO2_POLICY_SOURCE_CHECKPOINT" \

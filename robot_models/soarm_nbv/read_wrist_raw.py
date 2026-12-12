@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Read raw motor position for wrist_flex to manually fix calibration."""
+import os
 import sys
-sys.path.insert(0, "/home/iy/Isaac/Robotics/lerobot/src")
+if os.environ.get("LEROBOT_SRC"):
+    sys.path.insert(0, os.path.expanduser(os.environ["LEROBOT_SRC"]))
 
 from lerobot.motors import Motor, MotorCalibration, MotorNormMode
 from lerobot.motors.feetech import FeetechMotorsBus
 import json, time
 
-CALIB_FILE = "/home/iy/lerobot/calibration/teleoperators/so_leader/sim_leader.json"
+CALIB_FILE = os.path.join(os.environ.get("LEADER_CALIBRATION_DIR", os.path.expanduser("~/lerobot/calibration/teleoperators/so_leader")), "sim_leader.json")
 with open(CALIB_FILE) as f:
     cal = json.load(f)
 
