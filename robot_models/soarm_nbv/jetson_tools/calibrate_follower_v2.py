@@ -1,3 +1,4 @@
+from pathlib import Path
 import sys
 import time
 import scservo_sdk as scs
@@ -48,7 +49,7 @@ def main():
     if len(new_offsets) == 6:
         print("\n>>> Updating zmq_arm_follower.py with corrected offsets...")
         
-        script_path = "/home/unitree/zmq_arm_follower.py"
+        script_path = str(Path(__file__).resolve().with_name("zmq_arm_follower.py"))
         try:
             with open(script_path, "r") as f:
                 lines = f.readlines()
@@ -70,7 +71,7 @@ def main():
                         
             with open(script_path, "w") as f:
                 f.writelines(lines)
-            print(">>> Successfully patched /home/unitree/zmq_arm_follower.py!")
+            print(f">>> Successfully patched {script_path}!")
             print(">>> Calibration Complete. You can now re-run the follower script.")
         except Exception as e:
             print(f"Failed to auto-patch the file: {e}")

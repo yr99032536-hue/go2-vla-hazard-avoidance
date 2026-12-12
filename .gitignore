@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+/paths.local.sh
+/data/
+/framework/build/
+/framework/install/
+/framework/install_isaac311/
+/framework/log/
+/robot_models/checkpoints/
+/robot_models/assets/usd/binary_tree_hazard/

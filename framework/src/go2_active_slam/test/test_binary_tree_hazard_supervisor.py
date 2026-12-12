@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import math
+import os
 from pathlib import Path
 import sys
 
@@ -68,7 +69,9 @@ from go2_active_slam.binary_tree_hazard_supervisor import (
 )
 
 
-ROBOT_MODELS_ROOT = Path("/home/iy/Isaac/Robotics/robot_models")
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+ROBOT_MODELS_ROOT = Path(os.environ.get("ROBOT_MODELS_ROOT", PACKAGE_ROOT.parents[2] / "robot_models"))
+SUPERVISOR_PATH = PACKAGE_ROOT / "go2_active_slam/binary_tree_hazard_supervisor.py"
 GENERATOR_PATH = ROBOT_MODELS_ROOT / "src/sim/generate_binary_tree_hazard_map.py"
 ASSET_PATH = ROBOT_MODELS_ROOT / "assets/usd/binary_tree_hazard/binary_tree_hazard.usda"
 LAYOUT_PATH = ROBOT_MODELS_ROOT / "assets/usd/binary_tree_hazard/binary_tree_hazard_layout.json"
@@ -93,10 +96,7 @@ def test_stance_realign_keeps_preinspection_body_clearance_buffer():
 
 
 def test_preinspection_heading_is_rechecked_without_another_forward_restep():
-    source = Path(
-        "/home/iy/Isaac/Go2_Intelligence_Framework/src/go2_active_slam/"
-        "go2_active_slam/binary_tree_hazard_supervisor.py"
-    ).read_text(encoding="utf-8")
+    source = SUPERVISOR_PATH.read_text(encoding="utf-8")
     base_settle = source[source.index('if self.state == "TMAZE_BASE_SETTLE"') :]
     assert "BINARY_TREE_PREINSPECTION_HEADING_REALIGN_MAX_CYCLES" in base_settle
     assert "forward_restep=False" in base_settle
@@ -116,10 +116,7 @@ def test_preinspection_clearance_recovery_is_physical_and_bounded():
     assert BINARY_TREE_PREINSPECTION_MAXIMUM_CLEARANCE_M == pytest.approx(0.55)
     assert branch_entry_clearance_m(stage, (3.50, 0.0, 0.0)) == pytest.approx(0.50)
     assert branch_entry_clearance_m(stage, (3.80, 0.0, 0.0)) == pytest.approx(0.20)
-    source = Path(
-        "/home/iy/Isaac/Go2_Intelligence_Framework/src/go2_active_slam/"
-        "go2_active_slam/binary_tree_hazard_supervisor.py"
-    ).read_text(encoding="utf-8")
+    source = SUPERVISOR_PATH.read_text(encoding="utf-8")
     assert 'if self.state == "TREE_PREINSPECTION_CLEARANCE_BACKTRACK"' in source
     clearance_state = source[
         source.index('if self.state == "TREE_PREINSPECTION_CLEARANCE_BACKTRACK"') :
@@ -416,9 +413,7 @@ def test_corridor_approach_is_continuous_centered_motion_then_prebranch_hold():
     ]
     assert "base_settle_start_ns" not in base_scan_tick
 
-    simulator_source = Path(
-        "/home/iy/Isaac/Robotics/robot_models/src/sim/go2_soarm.py"
-    ).read_text(encoding="utf-8")
+    simulator_source = (ROBOT_MODELS_ROOT / "src/sim/go2_soarm.py").read_text(encoding="utf-8")
     assert "holding or releasing one verified WASD/QE key" in simulator_source
     assert "for axis in range(3)" in simulator_source
     assert "smoothed_vel_cmd_b.copy_(requested_vel_cmd_b)" in simulator_source

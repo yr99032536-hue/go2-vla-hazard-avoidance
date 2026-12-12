@@ -1,11 +1,8 @@
-#!/bin/bash
-echo "====================================="
-echo " Starting Teleoperation Bridge...    "
-echo "====================================="
-echo ""
-echo "Connecting to Leader Arm..."
-echo ""
+#!/usr/bin/env bash
+set -euo pipefail
 
-source /home/iy/miniconda3/etc/profile.d/conda.sh
-conda activate lerobot
-python /home/iy/Isaac/Robotics/robot_models/soarm_nbv/leader_teleop_bridge.py --leader-port /dev/ttyACM0 --leader-type so101_leader --leader-id teleop_leader_v1 --action-port 5556 --fps 60 --alpha 1.0
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "$script_dir/paths.sh"
+exec "$LEROBOT_PYTHON" "$script_dir/leader_teleop_bridge.py" \
+  --leader-port "${LEADER_PORT:-/dev/ttyACM0}" --leader-type so101_leader \
+  --leader-id "${LEADER_ID:-teleop_leader_v1}" --action-port 5556 --fps 60 --alpha 1.0 "$@"

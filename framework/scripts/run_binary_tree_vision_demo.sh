@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-source /opt/ros/humble/setup.bash
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/install/setup.bash"
-set -euo pipefail
+set -eo pipefail
+source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/vision_paths.sh"
+if [[ "${1:-}" == "--check" ]]; then
+  check_vision_paths
+  exit 0
+fi
+check_vision_paths
+source "$ROS_HUMBLE_SETUP"
+source "$FRAMEWORK_ROOT/install/setup.bash"
+set -u
 
-FRAMEWORK_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ROBOT_MODELS_ROOT="${ROBOT_MODELS_ROOT:-/home/iy/Isaac/Robotics/robot_models}"
 GENERATOR="$ROBOT_MODELS_ROOT/src/sim/generate_binary_tree_hazard_map.py"
 SIM_LAUNCHER="$ROBOT_MODELS_ROOT/src/sim/run_active_slam_binary_tree_ros2.sh"
 POLICY_VERIFIER="$ROBOT_MODELS_ROOT/src/sim/verify_go2_policy_abi.py"
@@ -12,7 +17,7 @@ BINARY_TREE_USD="${BINARY_TREE_USD:-$ROBOT_MODELS_ROOT/assets/usd/binary_tree_ha
 BINARY_TREE_LAYOUT="${BINARY_TREE_LAYOUT:-$ROBOT_MODELS_ROOT/assets/usd/binary_tree_hazard/binary_tree_hazard_layout.json}"
 BINARY_TREE_SEED="${BINARY_TREE_SEED:-47}"
 RUN_STAMP="${BINARY_TREE_RUN_STAMP:-$(date +%Y%m%d_%H%M%S)}"
-RUN_ROOT="${BINARY_TREE_RUN_ROOT:-/home/iy/Isaac/Robotics/data/binary_tree_vision/seed_$(printf '%03d' "$BINARY_TREE_SEED")/$RUN_STAMP}"
+RUN_ROOT="${BINARY_TREE_RUN_ROOT:-$GO2_DATA_ROOT/binary_tree_vision/seed_$(printf '%03d' "$BINARY_TREE_SEED")/$RUN_STAMP}"
 HUMAN_DATA_ROOT="${BINARY_TREE_HUMAN_DATA_ROOT:-$RUN_ROOT/human_demos}"
 NBV_TEACHER_DATA_ROOT="${BINARY_TREE_NBV_TEACHER_DATA_ROOT:-$RUN_ROOT/nbv_teacher_demos}"
 RUN_LOG="$RUN_ROOT/simulator.log"
@@ -136,12 +141,10 @@ export ACTIVE_ARM_ENFORCE_RUNTIME_VELOCITY_LIMITS=0
 export BINARY_TREE_WRIST_DEBUG_DIR="${BINARY_TREE_WRIST_DEBUG_DIR:-$RUN_ROOT/wrist_debug}"
 export BINARY_TREE_BALANCE_WARMUP_S="${BINARY_TREE_BALANCE_WARMUP_S:-0.10}"
 export BINARY_TREE_ROUTE_SEED="${BINARY_TREE_ROUTE_SEED:-$BINARY_TREE_SEED}"
-export GO2_POLICY_PATH="${GO2_POLICY_PATH:-/home/iy/Isaac/IsaacLab/logs/rsl_rl/unitree_go2_so101_7motor_reversed_flat/2026-09-02_05-03-06_home_extend_fold_walk_1024env_headless_lr1e4_v7/exported/policy.pt}"
-export GO2_POLICY_SOURCE_CHECKPOINT="${GO2_POLICY_SOURCE_CHECKPOINT:-/home/iy/Isaac/IsaacLab/logs/rsl_rl/unitree_go2_so101_7motor_reversed_flat/2026-09-02_05-03-06_home_extend_fold_walk_1024env_headless_lr1e4_v7/model_12999.pt}"
 export GO2_POLICY_OBS_MODE="${GO2_POLICY_OBS_MODE:-flat}"
 export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 
-"/home/iy/miniconda3/envs/isaacsim-5.1/bin/python" "$POLICY_VERIFIER" \
+"$ISAAC_ENV/bin/python" "$POLICY_VERIFIER" \
   --policy "$GO2_POLICY_PATH" \
   --source-checkpoint "$GO2_POLICY_SOURCE_CHECKPOINT" \
   --observation-mode "$GO2_POLICY_OBS_MODE"
@@ -218,6 +221,8 @@ if [[ "$BINARY_TREE_MANUAL_ARM_TELEOP" == "1" ]]; then
   fi
   sim_args+=(
     --leader_auto
+    --leader_script "$ROBOT_MODELS_ROOT/soarm_nbv/leader_bridge_7dof.py"
+    --leader_python "$LEROBOT_PYTHON"
     --leader_apply_only_when_base_paused
     --leader_port_dev "$LEADER_PORT_DEV"
     --leader_action_log_every 50
@@ -226,6 +231,8 @@ fi
 if [[ "$BINARY_TREE_VLA_ARM_POLICY" == "1" ]]; then
   sim_args+=(
     --enable_hazard_smolvla_policy
+    --hazard_smolvla_script "$ROBOT_MODELS_ROOT/soarm_nbv/smolvla_hazard_policy_runner.py"
+    --hazard_smolvla_python "$LEROBOT_PYTHON"
     --hazard_smolvla_policy_path "$BINARY_TREE_SMOLVLA_POLICY_PATH"
     --hazard_smolvla_obs_port "${BINARY_TREE_SMOLVLA_OBS_PORT:-5585}"
     --hazard_smolvla_action_port "${BINARY_TREE_SMOLVLA_ACTION_PORT:-5586}"

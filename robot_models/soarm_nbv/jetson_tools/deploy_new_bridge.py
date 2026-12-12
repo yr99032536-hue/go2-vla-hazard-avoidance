@@ -1,3 +1,4 @@
+from pathlib import Path
 import os
 
 if __package__:
@@ -5,8 +6,8 @@ if __package__:
 else:
     from jetson_ssh import connect, make_client
 
-local_file = "/home/iy/robot_models/soarm_nbv/follower_teleop_bridge.py"
-remote_file = "/home/unitree/follower_teleop_bridge.py"
+local_file = str(Path(__file__).resolve().parents[1] / "follower_teleop_bridge.py")
+remote_file = "follower_teleop_bridge.py"
 
 ssh = make_client()
 

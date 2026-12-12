@@ -19,15 +19,15 @@ import torch
 import zmq
 
 
-DEFAULT_POLICY_PATH = (
-    "/home/iy/Isaac/Robotics/data/smolvla_runs/"
-    "go2_soarm_open_top_drawer_20k/checkpoints/020000/pretrained_model"
+DEFAULT_POLICY_PATH = str(
+    Path(os.environ.get("GO2_DATA_ROOT", Path(__file__).resolve().parents[2] / "data"))
+    / "smolvla_runs/go2_soarm_open_top_drawer_20k/checkpoints/020000/pretrained_model"
 )
 DEFAULT_TASK = "open the top drawer"
 
 
 ROBOT_MODELS_ROOT = Path(__file__).resolve().parents[1]
-LEROBOT_SRC = Path("/home/iy/Isaac/lerobot/src")
+LEROBOT_SRC = Path(os.environ.get("LEROBOT_SRC", Path(__file__).resolve().parents[2] / "lerobot/src")).expanduser()
 for path in (ROBOT_MODELS_ROOT, LEROBOT_SRC):
     if path.is_dir() and str(path) not in sys.path:
         sys.path.insert(0, str(path))

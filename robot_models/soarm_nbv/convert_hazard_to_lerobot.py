@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 import argparse
 import json
 import sys
@@ -219,8 +220,8 @@ def convert(
 ) -> None:
     import PIL.Image
 
-    lerobot_src = Path("/home/iy/Isaac/lerobot/src")
-    if str(lerobot_src) not in sys.path:
+    lerobot_src = Path(os.environ.get("LEROBOT_SRC", Path(__file__).resolve().parents[2] / "lerobot/src")).expanduser()
+    if lerobot_src.is_dir() and str(lerobot_src) not in sys.path:
         sys.path.insert(0, str(lerobot_src))
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
 

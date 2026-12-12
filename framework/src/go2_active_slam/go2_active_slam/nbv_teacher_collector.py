@@ -90,7 +90,7 @@ class NbvTeacherCollector(GapArmSupervisor):
         if not 1 <= self.candidate_limit <= 9:
             raise ValueError("NBV_TEACHER_CANDIDATE_LIMIT must be between 1 and 9")
         self.collect_fps = float(os.environ.get("NBV_TEACHER_FPS", "10.0"))
-        output = Path(os.environ.get("NBV_TEACHER_OUT", "/home/iy/Isaac/Robotics/data/nbv_teacher_collect"))
+        output = Path(os.environ.get("NBV_TEACHER_OUT", Path(os.environ.get("GO2_DATA_ROOT", Path(__file__).resolve().parents[4] / "data")) / "nbv_teacher_collect"))
         self.writer = TeacherEpisodeWriter(
             output,
             TASK,

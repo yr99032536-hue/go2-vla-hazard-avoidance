@@ -13,9 +13,11 @@ RUNTIME_OFFSET_JSON="${RUNTIME_OFFSET_JSON:-/tmp/soarm_runtime_offset.json}"
 GROOT_INTERVAL="${GROOT_INTERVAL:-2.0}"
 GROOT_DENOISING_STEPS="${GROOT_DENOISING_STEPS:-1}"
 
-ROBOT_MODELS_ROOT="/home/iy/Isaac/Robotics/robot_models"
-LEROBOT_PY="/home/iy/miniconda3/envs/lerobot/bin/python"
-OPENVLA_PY="/home/iy/miniconda3/envs/openvla/bin/python"
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "$script_dir/paths.sh"
+OPENVLA_ENV="${OPENVLA_ENV:-$HOME/miniconda3/envs/openvla}"
+LEROBOT_PY="$LEROBOT_PYTHON"
+OPENVLA_PY="$OPENVLA_ENV/bin/python"
 LEADER_SCRIPT="${ROBOT_MODELS_ROOT}/soarm_nbv/leader_teleop_bridge.py"
 LEADER_LOG="${LEADER_LOG:-/tmp/soarm_leader_teleop.log}"
 GROOT_LOG="${GROOT_LOG:-/tmp/soarm_nbv_policy_nbv4.log}"
@@ -65,9 +67,9 @@ start_groot() {
     stop_existing_sources
     cd "${ROBOT_MODELS_ROOT}"
     setsid nohup env \
-        CUDA_HOME=/home/iy/miniconda3/envs/openvla \
-        PATH=/home/iy/miniconda3/envs/openvla/bin:${PATH} \
-        LD_LIBRARY_PATH=/home/iy/miniconda3/envs/openvla/lib:${LD_LIBRARY_PATH:-} \
+        CUDA_HOME="${CUDA_HOME:-$OPENVLA_ENV}" \
+        PATH="$OPENVLA_ENV/bin:${PATH}" \
+        LD_LIBRARY_PATH="$OPENVLA_ENV/lib:${LD_LIBRARY_PATH:-}" \
         HF_MODULES_CACHE=/tmp/hf_modules \
         PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
         PYTHONPATH="${ROBOT_MODELS_ROOT}" \

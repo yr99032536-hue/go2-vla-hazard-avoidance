@@ -15,6 +15,9 @@ import time
 from pathlib import Path
 
 ROBOT_MODELS_ROOT = Path(__file__).resolve().parents[2]
+DATA_ROOT = Path(os.environ.get("GO2_DATA_ROOT", ROBOT_MODELS_ROOT.parent / "data")).expanduser()
+LEROBOT_PYTHON = os.environ.get("LEROBOT_PYTHON", str(Path.home() / "miniconda3/envs/lerobot/bin/python"))
+MAZE_VISUAL_DIR = str(Path(os.environ.get("MAZE_VISUAL_DIR", ROBOT_MODELS_ROOT.parent / "maze_visual_demo")).expanduser())
 if str(ROBOT_MODELS_ROOT) not in sys.path:
     sys.path.insert(0, str(ROBOT_MODELS_ROOT))
 from soarm_nbv.robot_model_profile import (
@@ -36,7 +39,7 @@ from soarm_nbv.locomotion_failure_detector import (
 )
 
 # MCP 익스텐션 자동 활성화
-mcp_ext_path = "/home/iy/Documents/isaac-sim-mcp"
+mcp_ext_path = os.environ.get("ISAAC_MCP_PATH", str(Path.home() / "Documents/isaac-sim-mcp"))
 if os.path.exists(mcp_ext_path) and "--kit_args" not in sys.argv:
     sys.argv.append("--kit_args")
     sys.argv.append(f"--ext-folder={mcp_ext_path} --enable=isaac.sim.mcp_extension")
@@ -77,14 +80,14 @@ parser.add_argument(
 parser.add_argument("--enable_smolvla_policy", action="store_true", help="Enable 20k-step SmolVLA policy inference; RIGHT toggles policy control.")
 parser.add_argument("--smolvla_obs_port", type=int, default=5565, help="ZMQ PUB port for SmolVLA camera/state observations.")
 parser.add_argument("--smolvla_action_port", type=int, default=5566, help="ZMQ SUB port for SmolVLA arm actions.")
-parser.add_argument("--smolvla_policy_path", default="/home/iy/Isaac/Robotics/data/smolvla_runs/go2_soarm_open_top_drawer_20k/checkpoints/020000/pretrained_model")
+parser.add_argument("--smolvla_policy_path", default=str(DATA_ROOT / "smolvla_runs/go2_soarm_open_top_drawer_20k/checkpoints/020000/pretrained_model"))
 parser.add_argument("--smolvla_task", default="open the top drawer", help="Language instruction sent to the SmolVLA policy.")
 parser.add_argument("--smolvla_fps", type=float, default=30.0, help="Observation publish FPS for SmolVLA policy inference.")
 parser.add_argument("--smolvla_device", default="cuda", help="SmolVLA inference device used by the LeRobot subprocess.")
 parser.add_argument("--smolvla_no_amp", action="store_true", help="Disable CUDA bfloat16 autocast in the SmolVLA subprocess.")
 parser.add_argument("--smolvla_action_log_every", type=int, default=20, help="Print every N received SmolVLA actions. 0 disables per-action logs.")
-parser.add_argument("--smolvla_script", default="/home/iy/Isaac/Robotics/robot_models/soarm_nbv/smolvla_policy_runner.py")
-parser.add_argument("--smolvla_python", default="/home/iy/miniconda3/envs/lerobot/bin/python")
+parser.add_argument("--smolvla_script", default=str(ROBOT_MODELS_ROOT / "soarm_nbv/smolvla_policy_runner.py"))
+parser.add_argument("--smolvla_python", default=LEROBOT_PYTHON)
 parser.add_argument("--smolvla_log", default="/tmp/soarm_smolvla_policy.log")
 parser.add_argument(
     "--enable_hazard_smolvla_policy",
@@ -104,13 +107,12 @@ parser.add_argument("--hazard_smolvla_action_log_every", type=int, default=15)
 parser.add_argument(
     "--hazard_smolvla_script",
     default=(
-        "/home/iy/Isaac/Robotics/robot_models/soarm_nbv/"
-        "smolvla_hazard_policy_runner.py"
+        str(ROBOT_MODELS_ROOT / "soarm_nbv/smolvla_hazard_policy_runner.py")
     ),
 )
 parser.add_argument(
     "--hazard_smolvla_python",
-    default="/home/iy/miniconda3/envs/lerobot/bin/python",
+    default=LEROBOT_PYTHON,
 )
 parser.add_argument(
     "--hazard_smolvla_log",
@@ -118,8 +120,8 @@ parser.add_argument(
 )
 parser.add_argument(
     "--go2_policy_path",
-    default="/home/iy/Isaac/IsaacLab/logs/rsl_rl/unitree_go2_so101_7motor_reversed_flat/2026-07-26_07-04-08/exported/policy.pt",
-    help="Go2 leg policy TorchScript path. Defaults to the verified flat model_7000 export.",
+    default=os.environ.get("GO2_POLICY_PATH", str(ROBOT_MODELS_ROOT / "checkpoints/go2_flat/exported/policy.pt")),
+    help="Go2 leg policy TorchScript path. Set GO2_POLICY_PATH or pass the exported model.",
 )
 parser.add_argument(
     "--go2_policy_obs_mode",
@@ -158,10 +160,10 @@ parser.add_argument('--leader_type', default='so101_leader', choices=('so100_lea
 parser.add_argument('--leader_id', default='teleop_leader_v1', help='Calibration id (MUST match a file in calibration/teleoperators/so_leader/).')
 parser.add_argument('--leader_fps', type=float, default=30.0)
 parser.add_argument('--leader_action_log_every', type=int, default=20, help='Print every N received leader actions. 0 disables per-action logs.')
-parser.add_argument('--leader_script', default='/home/iy/Isaac/Robotics/robot_models/soarm_nbv/leader_bridge_7dof.py')
-parser.add_argument('--leader_python', default='/home/iy/miniconda3/envs/lerobot/bin/python')
+parser.add_argument('--leader_script', default=str(ROBOT_MODELS_ROOT / "soarm_nbv/leader_bridge_7dof.py"))
+parser.add_argument('--leader_python', default=LEROBOT_PYTHON)
 parser.add_argument('--leader_log', default='/tmp/soarm_leader_teleop.log')
-parser.add_argument('--leader_calibration_dir', default='/home/iy/lerobot/calibration/teleoperators/so_leader')
+parser.add_argument('--leader_calibration_dir', default=os.environ.get("LEADER_CALIBRATION_DIR", os.path.expanduser("~/lerobot/calibration/teleoperators/so_leader")))
 parser.add_argument('--runtime_offset_json', default='/tmp/soarm_runtime_offset.json')
 parser.add_argument('--haptic_port', type=int, default=5557, help='ZMQ PUB port for grip force feedback to leader arm')
 parser.add_argument('--gripper_port', type=int, default=5558, help='ZMQ SUB port carrying the raw leader gripper motor position')
@@ -172,7 +174,7 @@ parser.add_argument('--enable_haptic_feedback', action='store_true', help='Enabl
 
 parser.add_argument('--collect', action='store_true', help='데이터 수집 모드 (SmolVLA 학습용 에피소드 저장)')
 parser.add_argument('--task', default='open the drawer', help='수집 데모의 언어 명령(task)')
-parser.add_argument('--collect_out_dir', default='/home/iy/Isaac/Robotics/data/go2_soarm_drawer', help='수집 데이터 저장 디렉토리')
+parser.add_argument('--collect_out_dir', default=str(DATA_ROOT / "go2_soarm_drawer"), help='수집 데이터 저장 디렉토리')
 parser.add_argument('--collect_every', type=int, default=0, help='DEPRECATED: use --collect_fps. 0 uses FPS-based sampling.')
 parser.add_argument('--collect_fps', type=float, default=30.0, help='데이터 수집 FPS. 200Hz sim step에서 시간 누적으로 30Hz에 맞춰 샘플링.')
 parser.add_argument('--collect_pause_between_episodes', action='store_true', help='각 episode 저장 후 시뮬레이션 Pause. 시작 상태 재정렬 후 Play로 다음 episode 진행.')
@@ -191,7 +193,7 @@ parser.add_argument(
 )
 parser.add_argument(
     '--hazard_collect_out_dir',
-    default='/home/iy/Isaac/Robotics/data/binary_alley_hazard_human',
+    default=str(DATA_ROOT / "binary_alley_hazard_human"),
     help='Output root for accepted/rejected binary-alley human demonstrations.',
 )
 parser.add_argument('--hazard_collect_fps', type=float, default=30.0)
@@ -766,8 +768,8 @@ def setup_camera_viewports(show_free_camera: bool = False, camera_sensors=()):
                        and os.environ.get('MAZE_SHARED_CAMERA_RENDER','1')=='1' else None)
         print('MAZE_CAMERA_WINDOW creating',title,flush=True)
         if shared_sensor is not None:
-            if '/home/iy/Isaac/maze_visual_demo' not in sys.path:
-                sys.path.insert(0,'/home/iy/Isaac/maze_visual_demo')
+            if MAZE_VISUAL_DIR not in sys.path:
+                sys.path.insert(0, MAZE_VISUAL_DIR)
             from sensor_viewports import SensorImageWindow
             window=SensorImageWindow(title,shared_sensor)
         else:
@@ -782,8 +784,8 @@ def setup_camera_viewports(show_free_camera: bool = False, camera_sensors=()):
         import asyncio
         import omni.ui as ui
         import omni.kit.app
-        if '/home/iy/Isaac/maze_visual_demo' not in sys.path:
-            sys.path.insert(0, '/home/iy/Isaac/maze_visual_demo')
+        if MAZE_VISUAL_DIR not in sys.path:
+            sys.path.insert(0, MAZE_VISUAL_DIR)
         from camera_layout import dock_sensor_views
         # Keep the one-shot task alive; no per-frame layout enforcement.
         viewports[0]._maze_dock_task = asyncio.ensure_future(
@@ -1635,7 +1637,7 @@ class NBVv4SceneCfg(InteractiveSceneCfg):
     desk = None if args_cli.environment_usd else AssetBaseCfg(
         prim_path="{ENV_REGEX_NS}/Desk",
         spawn=sim_utils.UrdfFileCfg(
-            asset_path="/home/iy/robot_models/desk_urdf/med_office_desk.urdf",
+            asset_path=str(ROBOT_MODELS_ROOT / "desk_urdf/med_office_desk.urdf"),
             make_instanceable=False,
             fix_base=True,
             joint_drive=sim_utils.UrdfConverterCfg.JointDriveCfg(
@@ -1651,7 +1653,7 @@ class NBVv4SceneCfg(InteractiveSceneCfg):
     drawer = None if args_cli.environment_usd else ArticulationCfg(
         prim_path="{ENV_REGEX_NS}/Drawer",
         spawn=sim_utils.UrdfFileCfg(
-            asset_path="/home/iy/robot_models/drawer_urdf/drawer.urdf",
+            asset_path=str(ROBOT_MODELS_ROOT / "drawer_urdf/drawer.urdf"),
             make_instanceable=False,
             fix_base=True,
             joint_drive=sim_utils.UrdfConverterCfg.JointDriveCfg(
@@ -2230,7 +2232,7 @@ def main():
     hide_hospital_small_room_structure()
     if args_cli.maze_visual_appearance:
         import importlib.util
-        appearance_dir = Path('/home/iy/Isaac/maze_visual_demo')
+        appearance_dir = Path(MAZE_VISUAL_DIR)
         sys.path.insert(0, str(appearance_dir))
         from physical_appearance import apply as apply_maze_appearance
         import omni.usd
@@ -2879,8 +2881,8 @@ def main():
     }
     if args_cli.collect:
         import sys as _sys
-        if "/home/iy/Isaac/Robotics/robot_models" not in _sys.path:
-            _sys.path.insert(0, "/home/iy/Isaac/Robotics/robot_models")
+        if str(ROBOT_MODELS_ROOT) not in _sys.path:
+            _sys.path.insert(0, str(ROBOT_MODELS_ROOT))
         from soarm_nbv.episode_collector import EpisodeCollector
         collector = EpisodeCollector(args_cli.collect_out_dir, task=args_cli.task, fps=args_cli.collect_fps)
         print(
@@ -3092,7 +3094,7 @@ def main():
         if any((args_cli.active_gap_arm,args_cli.leader_auto,args_cli.demo_pan,
                 args_cli.demo_fold_walk,args_cli.camera_qa,args_cli.camera_aim_qa)):
             raise ValueError('Maze controller cannot share body/arm control with another mode')
-        sys.path.insert(0, '/home/iy/Isaac/maze_visual_demo')
+        sys.path.insert(0, MAZE_VISUAL_DIR)
         from sensor_navigation import Inspector, PhysxScan
         from observed_navigation import ObservedPlanner, red_cube_cells, camera_pose_matrix
         from inspection_control import ground_support, depth_world_points
@@ -3822,7 +3824,7 @@ def main():
                             for observation in maze_inspector.inspection.observations:
                                 if 'image_path' not in observation and wrist_rgb is not None:
                                     from PIL import Image
-                                    snapshot=Path('/home/iy/Isaac/maze_visual_demo')/(
+                                    snapshot=Path(MAZE_VISUAL_DIR)/(
                                         f'nav2-{maze_inspector.run_id}-inspection-'
                                         f"{observation['inspection']:03d}-{observation['side']}.png")
                                     Image.fromarray(wrist_rgb[0,:,:,:3].detach().cpu().numpy().astype(np.uint8)).save(snapshot)

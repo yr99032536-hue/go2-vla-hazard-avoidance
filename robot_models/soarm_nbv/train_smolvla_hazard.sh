@@ -9,12 +9,12 @@ fi
 dataset_repo_id="$1"
 output_dir="$2"
 shift 2
-lerobot_env="/home/iy/miniconda3/envs/lerobot"
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-base_model="${HAZARD_BASE_MODEL:-/home/iy/Isaac/Robotics/robot_models/checkpoints/smolvla}"
-tensorboard_log_dir="${HAZARD_TENSORBOARD_LOGDIR:-/home/iy/Isaac/Robotics/data/tensorboard/binary_tree_hazard_102_v1/train}"
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "$script_dir/paths.sh"
+lerobot_env="$LEROBOT_ENV"
+base_model="${HAZARD_BASE_MODEL:-$ROBOT_MODELS_ROOT/checkpoints/smolvla}"
+tensorboard_log_dir="${HAZARD_TENSORBOARD_LOGDIR:-$GO2_DATA_ROOT/tensorboard/binary_tree_hazard_102_v1/train}"
 export LD_LIBRARY_PATH="$lerobot_env/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export PYTHONPATH="/home/iy/Isaac/Robotics/robot_models${PYTHONPATH:+:$PYTHONPATH}"
 
 verify_args=(--repo-id "$dataset_repo_id")
 dataset_root_args=()
@@ -22,9 +22,9 @@ if [[ -n "${HAZARD_DATASET_ROOT:-}" ]]; then
   verify_args+=(--root "$HAZARD_DATASET_ROOT")
   dataset_root_args+=(--dataset.root="$HAZARD_DATASET_ROOT")
 fi
-"$lerobot_env/bin/python" "$script_dir/verify_hazard_lerobot_dataset.py" "${verify_args[@]}"
+"$LEROBOT_PYTHON" "$script_dir/verify_hazard_lerobot_dataset.py" "${verify_args[@]}"
 
-exec "$lerobot_env/bin/lerobot-train" \
+exec "${LEROBOT_TRAIN:-$lerobot_env/bin/lerobot-train}" \
   --policy.path="$base_model" \
   --policy.input_features=null \
   --policy.output_features=null \

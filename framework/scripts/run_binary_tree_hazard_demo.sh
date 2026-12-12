@@ -1,16 +1,21 @@
 #!/usr/bin/env bash
-source /opt/ros/humble/setup.bash
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/install/setup.bash"
+source /opt/ros/humble/setup.bash || exit 1
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/install/setup.bash" || exit 1
 set -euo pipefail
 
-FRAMEWORK_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ROBOT_MODELS_ROOT="${ROBOT_MODELS_ROOT:-/home/iy/Isaac/Robotics/robot_models}"
+export FRAMEWORK_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export GO2_DATA_ROOT="${GO2_DATA_ROOT:-$FRAMEWORK_ROOT/../data}"
+export ROBOT_MODELS_ROOT="${ROBOT_MODELS_ROOT:-$FRAMEWORK_ROOT/../robot_models}"
+if [[ ! -x "$FRAMEWORK_ROOT/scripts/run_warehouse_rtabmap.sh" ]]; then
+  echo "The RTAB-Map demo requires the external run_warehouse_rtabmap.sh. For VLA use run_binary_tree_vision_demo.sh." >&2
+  exit 2
+fi
 GENERATOR="$ROBOT_MODELS_ROOT/src/sim/generate_binary_tree_hazard_map.py"
 BINARY_TREE_USD="${BINARY_TREE_USD:-$ROBOT_MODELS_ROOT/assets/usd/binary_tree_hazard/binary_tree_hazard.usda}"
 BINARY_TREE_LAYOUT="${BINARY_TREE_LAYOUT:-$ROBOT_MODELS_ROOT/assets/usd/binary_tree_hazard/binary_tree_hazard_layout.json}"
 BINARY_TREE_SEED="${BINARY_TREE_SEED:-47}"
 RUN_STAMP="${BINARY_TREE_RUN_STAMP:-$(date +%Y%m%d_%H%M%S)}"
-RUN_ROOT="${BINARY_TREE_RUN_ROOT:-/home/iy/Isaac/Robotics/data/binary_tree_hazard/seed_$(printf '%03d' "$BINARY_TREE_SEED")/$RUN_STAMP}"
+RUN_ROOT="${BINARY_TREE_RUN_ROOT:-$GO2_DATA_ROOT/binary_tree_hazard/seed_$(printf '%03d' "$BINARY_TREE_SEED")/$RUN_STAMP}"
 RUN_LOG="$RUN_ROOT/simulator.log"
 SLAM_DB="$RUN_ROOT/rtabmap.db"
 ACTIVE_SLAM_LEDGER="$RUN_ROOT/decision_ledger.jsonl"

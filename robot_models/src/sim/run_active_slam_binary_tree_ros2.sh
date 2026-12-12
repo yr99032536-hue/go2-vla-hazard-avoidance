@@ -2,9 +2,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-ISAAC_ENV="${ISAAC_ENV:-/home/iy/miniconda3/envs/isaacsim-5.1}"
+ISAAC_ENV="${ISAAC_ENV:-$HOME/miniconda3/envs/isaacsim-5.1}"
 ROS_BRIDGE_ROOT="$ISAAC_ENV/lib/python3.11/site-packages/isaacsim/exts/isaacsim.ros2.bridge/humble"
-ISAAC_INTERFACE_ROOT="${ISAAC_INTERFACE_ROOT:-/home/iy/Isaac/Go2_Intelligence_Framework/install_isaac311/go2_active_slam_interfaces}"
+ISAAC_INTERFACE_ROOT="${ISAAC_INTERFACE_ROOT:-${FRAMEWORK_ROOT:-$ROOT/../framework}/install_isaac311/go2_active_slam_interfaces}"
 BINARY_TREE_USD="${BINARY_TREE_USD:-$ROOT/assets/usd/binary_tree_hazard/binary_tree_hazard.usda}"
 
 if [[ ! -d "$ROS_BRIDGE_ROOT/lib" ]]; then

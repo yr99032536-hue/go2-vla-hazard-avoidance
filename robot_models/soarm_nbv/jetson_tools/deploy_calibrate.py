@@ -5,8 +5,11 @@ if __package__:
 else:
     from jetson_ssh import connect, make_client
 
-local_path = "/home/iy/.gemini/antigravity/brain/c61d9736-1ad8-4f87-b997-8e9454979fdc/scratch/calibrate_follower.py"
-remote_path = "/home/unitree/calibrate_follower.py"
+if not os.path.isfile(os.environ.get("JETSON_CALIBRATE_FILE", "")):
+    raise SystemExit("Set JETSON_CALIBRATE_FILE to an existing local file path.")
+
+local_path = os.environ["JETSON_CALIBRATE_FILE"]
+remote_path = "calibrate_follower.py"
 
 ssh = make_client()
 

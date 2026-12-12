@@ -6,7 +6,10 @@ if __package__:
 else:
     from jetson_ssh import connect, make_client
 
-local_sdk_dir = "/home/iy/miniconda3/envs/lerobot/lib/python3.12/site-packages/scservo_sdk"
+if not os.path.isdir(os.environ.get("SCSERVO_SDK_DIR", "")):
+    raise SystemExit("Set SCSERVO_SDK_DIR to an existing local dir path.")
+
+local_sdk_dir = os.environ["SCSERVO_SDK_DIR"]
 local_tar_path = "/tmp/scservo_sdk.tar.gz"
 
 print("Compressing scservo_sdk folder...")
@@ -26,21 +29,21 @@ try:
     
     print("Uploading scservo_sdk tarball to Jetson via SFTP...")
     sftp = ssh.open_sftp()
-    sftp.put(local_tar_path, '/home/unitree/scservo_sdk.tar.gz')
+    sftp.put(local_tar_path, 'scservo_sdk.tar.gz')
     sftp.close()
     print("Upload completed.")
     
     print("Extracting scservo_sdk on Jetson...")
-    ssh.exec_command("mkdir -p /home/unitree/.local/lib/python3.8/site-packages")
+    ssh.exec_command("mkdir -p .local/lib/python3.8/site-packages")
     stdin, stdout, stderr = ssh.exec_command(
-        "tar -xzf /home/unitree/scservo_sdk.tar.gz -C /home/unitree/.local/lib/python3.8/site-packages && rm /home/unitree/scservo_sdk.tar.gz"
+        "tar -xzf scservo_sdk.tar.gz -C .local/lib/python3.8/site-packages && rm scservo_sdk.tar.gz"
     )
     print(stdout.read().decode().strip())
     print(stderr.read().decode().strip())
     
-    stdin, stdout, stderr = ssh.exec_command("ls -la /home/unitree/.local/lib/python3.8/site-packages/scservo_sdk")
+    stdin, stdout, stderr = ssh.exec_command("ls -la .local/lib/python3.8/site-packages/scservo_sdk")
     ls_out = stdout.read().decode().strip()
-    print("Verification /home/unitree/.local/lib/python3.8/site-packages/scservo_sdk content:")
+    print("Verification .local/lib/python3.8/site-packages/scservo_sdk content:")
     print(ls_out)
     print("scservo_sdk deployment completed successfully!")
     

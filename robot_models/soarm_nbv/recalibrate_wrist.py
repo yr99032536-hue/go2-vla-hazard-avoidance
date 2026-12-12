@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Re-calibrate only wrist_flex, wrist_roll, gripper for sim_leader."""
 
+import os
 import sys
-sys.path.insert(0, "/home/iy/Isaac/Robotics/lerobot/src")
+if os.environ.get("LEROBOT_SRC"):
+    sys.path.insert(0, os.path.expanduser(os.environ["LEROBOT_SRC"]))
 
 from lerobot.motors import Motor, MotorCalibration, MotorNormMode
 from lerobot.motors.feetech import FeetechMotorsBus, OperatingMode
 from pathlib import Path
 
-CALIB_DIR = Path("/home/iy/lerobot/calibration/teleoperators/so_leader")
+CALIB_DIR = Path(os.environ.get("LEADER_CALIBRATION_DIR", os.path.expanduser("~/lerobot/calibration/teleoperators/so_leader")))
 CALIB_FILE = CALIB_DIR / "sim_leader.json"
 LEADER_ID = "sim_leader"
 

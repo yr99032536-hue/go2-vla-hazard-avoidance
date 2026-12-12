@@ -13,7 +13,8 @@ if [[ ! -d "$policy_path" ]]; then
   exit 1
 fi
 
-export PYTHONPATH="/home/iy/Isaac/Robotics/robot_models${PYTHONPATH:+:$PYTHONPATH}"
-exec /home/iy/miniconda3/envs/lerobot/bin/python \
-  /home/iy/Isaac/Robotics/robot_models/soarm_nbv/smolvla_nbv_policy_runner.py \
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "$script_dir/paths.sh"
+exec "$LEROBOT_PYTHON" \
+  "$script_dir/smolvla_nbv_policy_runner.py" \
   --policy-path "$policy_path" "$@"

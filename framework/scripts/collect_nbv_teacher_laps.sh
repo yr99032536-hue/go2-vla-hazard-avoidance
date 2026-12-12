@@ -3,12 +3,13 @@ set -euo pipefail
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-framework_root="/home/iy/Isaac/Go2_Intelligence_Framework"
+framework_root="${FRAMEWORK_ROOT:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)}"
+export GO2_DATA_ROOT="${GO2_DATA_ROOT:-$framework_root/../data}"
 single_lap_runner="$framework_root/scripts/run_nbv_teacher_collect.sh"
 laps="${NBV_TEACHER_LAPS:-3}"
 base_seed="${NBV_TEACHER_BASE_SEED:-47}"
 seed_stride="${NBV_TEACHER_SEED_STRIDE:-1}"
-output="${NBV_TEACHER_OUT:-/home/iy/Isaac/Robotics/data/nbv_teacher_collect}"
+output="${NBV_TEACHER_OUT:-$GO2_DATA_ROOT/nbv_teacher_collect}"
 gpu_index="${NBV_GPU_INDEX:-0}"
 gpu_recovery_timeout_s="${NBV_GPU_RECOVERY_TIMEOUT_S:-180}"
 gpu_recovery_margin_mib="${NBV_GPU_RECOVERY_MARGIN_MIB:-768}"

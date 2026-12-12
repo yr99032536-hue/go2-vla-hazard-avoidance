@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 import argparse
 import sys
 import time
@@ -13,7 +14,7 @@ import torch
 import zmq
 
 ROBOT_MODELS_ROOT = Path(__file__).resolve().parents[1]
-LEROBOT_SRC = Path("/home/iy/Isaac/lerobot/src")
+LEROBOT_SRC = Path(os.environ.get("LEROBOT_SRC", Path(__file__).resolve().parents[2] / "lerobot/src")).expanduser()
 for import_root in (ROBOT_MODELS_ROOT, LEROBOT_SRC):
     if import_root.is_dir() and str(import_root) not in sys.path:
         sys.path.insert(0, str(import_root))

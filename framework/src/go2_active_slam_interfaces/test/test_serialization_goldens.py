@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import hashlib
 import hmac
 import json
@@ -7,7 +8,7 @@ import math
 from pathlib import Path
 import struct
 
-TX = Path("/home/iy/Isaac/Robotics/robot_models/soarm_nbv/contracts/transaction_v2.json")
+TX = Path(os.environ.get("ROBOT_MODELS_ROOT", Path(__file__).resolve().parents[4] / "robot_models")) / "soarm_nbv/contracts/transaction_v2.json"
 GOLDENS = {
     "snapshot": "91acdbf977f356a42dea419d4fff2401e6057013aaf9181d5ecb0459fb6fa8c2",
     "proposal": "d56f2e788150baaf033705d4ec4a4eafdab44b5776e89576433a35ade2e13b37",
