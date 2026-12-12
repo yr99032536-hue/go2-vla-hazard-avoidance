@@ -53,75 +53,52 @@
 
 각 회차마다 SmolVLA가 6개 판정(3골목 × 좌우)을 출력했고, 모두 실제 큐브 위치와 일치했다.
 
-## 실행
+## 시뮬레이터 없이 확인하기
+
+저장소 루트에서 Python 3.10 이상과 NumPy로 액션 형식과 판정 규칙을 테스트할 수 있다. 두 번째 명령은 세 갈림길의 큐브 위치를 오른쪽·왼쪽·오른쪽으로 지정해 USD 장면과 JSON 지도를 만든다.
 
 ```bash
-cd /home/iy/Isaac/Go2_Intelligence_Framework
-./scripts/run_binary_tree_vision_demo.sh
+PYTHONPATH=robot_models python3 -m unittest discover -s tests -v
+python3 robot_models/src/sim/generate_binary_tree_hazard_map.py --hazard-pattern RLR
 ```
 
-관련 코드는 다음 위치에 있다.
+생성 위치는 `robot_models/assets/usd/binary_tree_hazard/`다. 이 검사는 모델 추론이나 보행 성공 여부를 평가하지 않는다.
 
-- `src/go2_active_slam/go2_active_slam/binary_tree_hazard_supervisor.py` — 주행 감독기
-- `/home/iy/Isaac/Robotics/robot_models/soarm_nbv/` — SmolVLA 실행기·데이터 계약
-- `/home/iy/Isaac/Robotics/robot_models/src/sim/go2_soarm.py` — Isaac Sim 로봇 실행
+## 주요 코드
 
-## 저장소 구조
+- [갈림길 주행 감독기](framework/src/go2_active_slam/go2_active_slam/binary_tree_hazard_supervisor.py)
+- [8차원 액션 정의](robot_models/soarm_nbv/hazard_vla_contract.py)와 [런타임 판정 게이트](robot_models/soarm_nbv/hazard_vla_runtime.py)
+- [SmolVLA 추론 실행기](robot_models/soarm_nbv/smolvla_hazard_policy_runner.py)
+- [Isaac Sim 로봇 실행 코드](robot_models/src/sim/go2_soarm.py)
 
-```
-go2-vla-hazard-avoidance/
-├── README.md
-├── framework/                  # Go2_Intelligence_Framework 실험 코드
-│   ├── scripts/                # 실행 스크립트
-│   │   ├── run_binary_tree_vision_demo.sh      # VLA 평가 실행
-│   │   ├── run_binary_tree_hazard_demo.sh      # 교사 시연
-│   │   ├── run_binary_tree_human_collect.sh    # 사람 교사 수집
-│   │   ├── run_binary_tree_nbv_collect.sh      # NBV 교사 수집
-│   │   └── ...
-│   └── src/
-│       ├── go2_active_slam/            # 주행 감독기 ROS 2 패키지
-│       └── go2_active_slam_interfaces/ # 메시지·서비스 정의
-└── robot_models/               # Robotics/robot_models 실험 코드
-    ├── soarm_nbv/              # SmolVLA 실행기·데이터 계약·수집기
-    │   ├── smolvla_hazard_policy_runner.py     # SmolVLA 추론 실행기
-    │   ├── hazard_vla_contract.py              # 8차원 액션 계약
-    │   ├── hazard_vla_runtime.py               # 판정 게이트·전송
-    │   └── ...
-    └── src/
-        ├── go2_soarm.py                        # Isaac Sim 로봇 실행
-        ├── generate_binary_tree_hazard_map.py  # 3단 골목 맵 생성
-        ├── run_active_slam_binary_tree_ros2.sh # Isaac Sim 런처
-        └── verify_go2_policy_abi.py            # 보행 정책 검증
-```
+## Isaac Sim에서 VLA 평가하기
 
-## 사전 준비
+원 실험의 환경은 Isaac Sim 5.1, Isaac Lab, ROS 2 Humble, LeRobot이다. 아래 항목은 별도로 준비해야 한다.
 
-이 코드는 다음 환경을 가정한다.
+- 역방향 SO-101을 장착한 Go2의 URDF와 메시. 기본 URDF 경로는 `robot_models/assets/urdf/so101_7motor_reversed/go2_with_so101_7motor_reversed.urdf`다.
+- Go2 보행 정책의 원본 체크포인트와 여기서 내보낸 TorchScript 모델, 7개 상태와 8개 액션을 사용하는 SmolVLA 체크포인트
+- Isaac Sim의 Python 3.11에서 사용할 수 있게 별도로 빌드한 ROS 인터페이스. 아래의 일반 ROS 워크스페이스 빌드만으로는 이 인터페이스가 준비되지 않는다.
 
-- Isaac Sim 5.1 + Isaac Lab
-- ROS 2 Humble
-- LeRobot (SmolVLA)
-- Go2 보행 정책 체크포인트 (12999)
-- SmolVLA 파인튜닝 체크포인트 (7-state / 8-action)
-
-체크포인트와 대용량 데이터는 저장소에 포함하지 않았다. 로컬 경로는 다음과 같다.
-
-- 보행 정책: `/home/iy/Isaac/IsaacLab/logs/rsl_rl/unitree_go2_so101_7motor_reversed_flat/2026-09-02_05-03-06_home_extend_fold_walk_1024env_headless_lr1e4_v7/exported/policy.pt`
-- SmolVLA: `/home/iy/Isaac/Robotics/data/smolvla_runs/binary_tree_hazard_102_v2/checkpoints/020000/pretrained_model`
-
-## 실행 방법
+저장소 루트에서 시작해 `/path/to/` 부분을 실제 경로로 바꾼다. 외부 로봇 작업 폴더를 쓰는 경우 `ROBOT_MODELS_ROOT`에 `src/sim`, `soarm_nbv`, `assets`를 포함한 경로를 지정한다.
 
 ```bash
-# 1. ROS 2 워크스페이스 빌드 (framework/src 기준)
+source /opt/ros/humble/setup.bash
 cd framework
 colcon build --packages-select go2_active_slam_interfaces go2_active_slam
 
-# 2. 실행 스크립트에 robot_models 경로 전달
-export ROBOT_MODELS_ROOT=$(pwd)/../robot_models
-./scripts/run_binary_tree_vision_demo.sh
+export ISAAC_ENV="/path/to/isaacsim-5.1"
+export ISAAC_INTERFACE_ROOT="/path/to/install_isaac311/go2_active_slam_interfaces"
+export LEROBOT_PYTHON="/path/to/lerobot/bin/python"
+export GO2_POLICY_PATH="/path/to/exported/policy.pt"
+export GO2_POLICY_SOURCE_CHECKPOINT="/path/to/model_12999.pt"
+export BINARY_TREE_SMOLVLA_POLICY_PATH="/path/to/checkpoints/020000/pretrained_model"
+export BINARY_TREE_RUN_ROOT="$HOME/go2-runs/$(date +%Y%m%d_%H%M%S)"
+
+BINARY_TREE_VLA_ARM_POLICY=1 BINARY_TREE_MANUAL_ARM_TELEOP=0 \
+  ./scripts/run_binary_tree_vision_demo.sh
 ```
 
-스크립트는 Isaac Sim, ROS 2, SmolVLA 실행기를 함께 띄우고 골목 위험 회피를 실행한다.
+[실행 스크립트](framework/scripts/run_binary_tree_vision_demo.sh)는 모드를 지정하지 않으면 수동 조작으로 시작한다. VLA 평가에는 위와 같이 모델 사용을 켜고 수동 조작을 끈다. 시뮬레이션에는 Jetson 배포가 필요하지 않다.
 
 ## 참고 자료
 

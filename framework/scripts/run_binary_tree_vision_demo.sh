@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-source /opt/ros/humble/setup.bash
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/install/setup.bash"
+source /opt/ros/humble/setup.bash || exit 1
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/install/setup.bash" || exit 1
 set -euo pipefail
 
 FRAMEWORK_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ROBOT_MODELS_ROOT="${ROBOT_MODELS_ROOT:-/home/iy/Isaac/Robotics/robot_models}"
+ROBOT_MODELS_ROOT="${ROBOT_MODELS_ROOT:-$FRAMEWORK_ROOT/../robot_models}"
+ROBOT_MODELS_ROOT="$(cd "$ROBOT_MODELS_ROOT" && pwd)"
+export ROBOT_MODELS_ROOT
+export ISAAC_ENV="${ISAAC_ENV:-/home/iy/miniconda3/envs/isaacsim-5.1}"
+export ISAAC_INTERFACE_ROOT="${ISAAC_INTERFACE_ROOT:-$FRAMEWORK_ROOT/install_isaac311/go2_active_slam_interfaces}"
 GENERATOR="$ROBOT_MODELS_ROOT/src/sim/generate_binary_tree_hazard_map.py"
 SIM_LAUNCHER="$ROBOT_MODELS_ROOT/src/sim/run_active_slam_binary_tree_ros2.sh"
 POLICY_VERIFIER="$ROBOT_MODELS_ROOT/src/sim/verify_go2_policy_abi.py"
@@ -141,7 +145,7 @@ export GO2_POLICY_SOURCE_CHECKPOINT="${GO2_POLICY_SOURCE_CHECKPOINT:-/home/iy/Is
 export GO2_POLICY_OBS_MODE="${GO2_POLICY_OBS_MODE:-flat}"
 export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 
-"/home/iy/miniconda3/envs/isaacsim-5.1/bin/python" "$POLICY_VERIFIER" \
+"$ISAAC_ENV/bin/python" "$POLICY_VERIFIER" \
   --policy "$GO2_POLICY_PATH" \
   --source-checkpoint "$GO2_POLICY_SOURCE_CHECKPOINT" \
   --observation-mode "$GO2_POLICY_OBS_MODE"
@@ -218,6 +222,8 @@ if [[ "$BINARY_TREE_MANUAL_ARM_TELEOP" == "1" ]]; then
   fi
   sim_args+=(
     --leader_auto
+    --leader_script "$ROBOT_MODELS_ROOT/soarm_nbv/leader_bridge_7dof.py"
+    --leader_python "${LEROBOT_PYTHON:-/home/iy/miniconda3/envs/lerobot/bin/python}"
     --leader_apply_only_when_base_paused
     --leader_port_dev "$LEADER_PORT_DEV"
     --leader_action_log_every 50
@@ -226,6 +232,8 @@ fi
 if [[ "$BINARY_TREE_VLA_ARM_POLICY" == "1" ]]; then
   sim_args+=(
     --enable_hazard_smolvla_policy
+    --hazard_smolvla_script "$ROBOT_MODELS_ROOT/soarm_nbv/smolvla_hazard_policy_runner.py"
+    --hazard_smolvla_python "${LEROBOT_PYTHON:-/home/iy/miniconda3/envs/lerobot/bin/python}"
     --hazard_smolvla_policy_path "$BINARY_TREE_SMOLVLA_POLICY_PATH"
     --hazard_smolvla_obs_port "${BINARY_TREE_SMOLVLA_OBS_PORT:-5585}"
     --hazard_smolvla_action_port "${BINARY_TREE_SMOLVLA_ACTION_PORT:-5586}"
