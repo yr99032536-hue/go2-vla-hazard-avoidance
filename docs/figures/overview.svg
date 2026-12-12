@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="454" viewBox="0 0 960 454" role="img"><title>손목 카메라 관측과 골목 선택</title>
+<rect x="0" y="0" width="960" height="454" rx="20" fill="#101E30" stroke="none" stroke-width="1.5"/>
+<rect x="32" y="28" width="8" height="24" rx="3" fill="#60E4CE" stroke="none" stroke-width="1.5"/>
+<text x="56" y="48" fill="#F6FAFF" text-anchor="start" font-size="22" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">갈림길 한 곳에서의 관측과 주행</text>
+<text x="928" y="47" fill="#B9CCDF" text-anchor="end" font-size="17" font-family="Consolas,monospace" font-weight="500">GO2   /   SMOLVLA</text>
+<path d="M32 72 H928" stroke="#425C75" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="30" y="96" width="320" height="332" rx="14" fill="#152A41" stroke="#425C75" stroke-width="1.5"/>
+<path d="M50 109 V410" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M74 109 V410" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M98 109 V410" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M122 109 V410" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M146 109 V410" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M170 109 V410" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M194 109 V410" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M218 109 V410" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M242 109 V410" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M266 109 V410" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M290 109 V410" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M314 109 V410" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M338 109 V410" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M44 114 H336" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M44 138 H336" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M44 162 H336" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M44 186 H336" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M44 210 H336" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M44 234 H336" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M44 258 H336" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M44 282 H336" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M44 306 H336" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M44 330 H336" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M44 354 H336" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M44 378 H336" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M44 402 H336" stroke="#203751" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M51 147 H330 M51 237 H125 V403 M330 237 H255 V403" stroke="#819BB3" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M190 192 L72 158 L72 224 Z" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#194E56"/>
+<path d="M190 192 L72 158 M190 192 L72 224" stroke="#60E4CE" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 6"/>
+<rect x="65" y="178" width="28" height="28" rx="4" fill="#FF928F" stroke="none" stroke-width="1.5"/>
+<text x="83" y="130" fill="#FF928F" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="600">위험</text>
+<text x="295" y="130" fill="#60E4CE" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="600">통과</text>
+<path d="M221 287 L221 192 L321 192" stroke="#60E4CE" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="7 7"/>
+<path d="M311.0 198.0 L321 192 L311.0 186.0" stroke="#60E4CE" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="145" y="306" width="16" height="27" rx="4" fill="#B9CCDF" stroke="none" stroke-width="1.5"/>
+<rect x="145" y="360" width="16" height="27" rx="4" fill="#B9CCDF" stroke="none" stroke-width="1.5"/>
+<rect x="219" y="306" width="16" height="27" rx="4" fill="#B9CCDF" stroke="none" stroke-width="1.5"/>
+<rect x="219" y="360" width="16" height="27" rx="4" fill="#B9CCDF" stroke="none" stroke-width="1.5"/>
+<rect x="164" y="291" width="52" height="105" rx="12" fill="#F6FAFF" stroke="none" stroke-width="1.5"/>
+<rect x="172" y="301" width="36" height="32" rx="6" fill="#0D2439" stroke="none" stroke-width="1.5"/>
+<path d="M190 344 L161 265 L190 192" stroke="#FFCE7F" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="190" cy="344" r="9" fill="#0D2439" stroke="#FFCE7F" stroke-width="4"/>
+<circle cx="161" cy="265" r="9" fill="#0D2439" stroke="#FFCE7F" stroke-width="4"/>
+<circle cx="190" cy="192" r="9" fill="#0D2439" stroke="#FFCE7F" stroke-width="4"/>
+<text x="83" y="286" fill="#FFCE7F" text-anchor="middle" font-size="17" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="600">손목</text>
+<text x="83" y="310" fill="#FFCE7F" text-anchor="middle" font-size="17" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="600">카메라</text>
+<text x="293" y="357" fill="#F6FAFF" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="600">Go2</text>
+<rect x="382" y="96" width="546" height="70" rx="13" fill="#1C324A" stroke="#425C75" stroke-width="1.5"/>
+<text x="655.0" y="139.0" fill="#F6FAFF" text-anchor="middle" font-size="23" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">손목·전방 RGB  +  관절 상태  +  지시문</text>
+<path d="M655 166 L655 189" stroke="#B9CCDF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M649.0 179.0 L655 189 L661.0 179.0" stroke="#B9CCDF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="382" y="194" width="546" height="60" rx="13" fill="#143F48" stroke="#347C80" stroke-width="1.5"/>
+<text x="655.0" y="232.0" fill="#60E4CE" text-anchor="middle" font-size="23" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">SmolVLA   ·   출력 8개</text>
+<path d="M509 254 L509 282" stroke="#60E4CE" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M503.0 272.0 L509 282 L515.0 272.0" stroke="#60E4CE" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M800 254 L800 282" stroke="#60E4CE" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M794.0 272.0 L800 282 L806.0 272.0" stroke="#60E4CE" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="382" y="287" width="254" height="73" rx="13" fill="#1C324A" stroke="#425C75" stroke-width="1.5"/>
+<text x="509.0" y="318.5" fill="#FFCE7F" text-anchor="middle" font-size="23" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">팔 관절 목표 7개</text>
+<text x="509.0" y="347.5" fill="#B9CCDF" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="500">다음 관측 자세</text>
+<rect x="673" y="287" width="255" height="73" rx="13" fill="#1C324A" stroke="#425C75" stroke-width="1.5"/>
+<text x="800.5" y="318.5" fill="#86BDFF" text-anchor="middle" font-size="23" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">골목 판정값 1개</text>
+<text x="800.5" y="347.5" fill="#B9CCDF" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="500">유효 자세와 연속 판정</text>
+<path d="M800 360 L800 382" stroke="#86BDFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M794.0 372.0 L800 382 L806.0 372.0" stroke="#86BDFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="673" y="387" width="255" height="41" rx="10" fill="#233E60" stroke="none" stroke-width="1.5"/>
+<text x="800" y="415" fill="#F6FAFF" text-anchor="middle" font-size="20" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="600">방향 선택 → 보행</text>
+<path d="M509 360 L509 407 L366 407 L366 130 L378 130" stroke="#FFCE7F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<path d="M368.0 136.0 L378 130 L368.0 124.0" stroke="#FFCE7F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+</svg>
