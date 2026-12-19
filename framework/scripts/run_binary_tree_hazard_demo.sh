@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-source /opt/ros/humble/setup.bash || exit 1
+source "${ROS_HUMBLE_SETUP:-/opt/ros/humble/setup.bash}" || exit 1
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/install/setup.bash" || exit 1
 set -euo pipefail
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
-source /opt/ros/humble/setup.bash
+source "${ROS_HUMBLE_SETUP:-/opt/ros/humble/setup.bash}"
 framework_root="${FRAMEWORK_ROOT:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)}"
 export GO2_DATA_ROOT="${GO2_DATA_ROOT:-$framework_root/../data}"
 robot_models_root="${ROBOT_MODELS_ROOT:-$framework_root/../robot_models}"

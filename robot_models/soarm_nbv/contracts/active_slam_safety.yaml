@@ -99,7 +99,7 @@ sole_authority:
   disabled_mode_arm_apply: forbidden
   contract_sources:
     transaction_wire_and_canonicalization: transaction_v2.json
-    ros_interface_types_and_qos: /home/iy/Isaac/Go2_Intelligence_Framework/config/active_slam_interfaces_v2.yaml
+    ros_interface_types_and_qos: ${FRAMEWORK_ROOT}/config/active_slam_interfaces_v2.yaml
   authorization_requirements: [canonical_path_sha256, RFC2104_HMAC_SHA256, single_use_authorization_uuid, exact_final_point_target_match, byte_equivalent_completed_result_ack]
 reject_not_clip:
   reject_nonfinite: true

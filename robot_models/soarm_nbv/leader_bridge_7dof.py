@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import argparse
+import os
 import struct
 import sys
 import time
@@ -41,7 +42,7 @@ GRIPPER_PORT = 5558
 def parse_args():
     """go2_soarm.py --leader_auto 호환 CLI"""
     parser = argparse.ArgumentParser(description="7DOF SO-Arm Leader Bridge")
-    parser.add_argument("--leader-port", default="/dev/ttyACM0")
+    parser.add_argument("--leader-port", default=os.environ.get("LEADER_PORT", "/dev/ttyACM0"))
     parser.add_argument("--leader-type", default="so101_leader")
     parser.add_argument("--leader-id", default="sim_leader")
     parser.add_argument("--calibration-dir", default="")
