@@ -15,7 +15,7 @@ if LEROBOT_SRC.is_dir() and str(LEROBOT_SRC) not in sys.path:
 from lerobot.teleoperators.so_leader import SO101Leader
 from lerobot.teleoperators.so_leader.config_so_leader import SOLeaderTeleopConfig
 
-PORT = "/dev/ttyACM0"
+PORT = os.environ.get("LEADER_PORT", "/dev/ttyACM0")
 LEADER_ID = "teleop_leader_v1"
 CALIB_DIR = os.environ.get("LEADER_CALIBRATION_DIR", os.path.expanduser("~/lerobot/calibration/teleoperators/so_leader"))
 

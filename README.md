@@ -122,3 +122,11 @@ BINARY_TREE_VLA_ARM_POLICY=1 BINARY_TREE_MANUAL_ARM_TELEOP=0 \
 
 - [SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics](https://arxiv.org/abs/2506.01844)
 - 이 실험에서는 SmolVLA의 액션 벡터 끝에 골목 판정 신호를 추가했습니다.
+
+## Jetson 팔로워 설정
+
+실물 팔로워 브리지는 `LEADER_IP`와 `FOLLOWER_PORT`를 먼저 설정하세요. LeRobot 브리지는 `--leader-ip`, `--follower-port`로도 지정할 수 있습니다. 리더 진단에는 `LEADER_PORT`를 사용합니다.
+
+- `jetson_tools/zmq_arm_follower.py`를 쓸 때는 해당 팔로워에서 측정한 범위 JSON 경로를 `FOLLOWER_CALIBRATION`에 지정하세요. 각 항목에는 정수 `id`(1~6), `range_min`, `range_max`가 필요합니다. 숫자 키를 ID로 써도 됩니다. 기존 6축 순서와 그리퍼 입력 범위(0~100)를 사용합니다.
+- `calibrate_follower_v2.py`는 중립 자세를 측정해 `FOLLOWER_ZERO_REPORT`(기본 `follower-zero.json`)로 기록합니다. 기존 파일을 덮어쓰지 않습니다. 중립 자세만으로 관절의 전체 가동 범위를 알 수 없어 범위 보정값은 변경하지 않습니다.
+- `contracts/source_checkpoint_manifest_v1.json`의 절대 경로는 당시 체크포인트와 심볼릭 링크의 해시 검증용 기록입니다. 실행 경로는 위 환경변수로 설정합니다. 비활성 계약에 표시된 `${FRAMEWORK_ROOT}/config/active_slam_interfaces_v2.yaml`은 외부 참조입니다.

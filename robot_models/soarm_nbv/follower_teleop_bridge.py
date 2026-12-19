@@ -1,6 +1,7 @@
 """Bridge a ZMQ action port to a physical SO follower arm using official LeRobot API."""
 
 import argparse
+import os
 import sys
 import time
 from pathlib import Path
@@ -18,7 +19,7 @@ SOARM_JOINT_ORDER = (
 )
 
 # 젯슨 내부의 르로봇 경로 (Jetson specific)
-LEROBOT_SRC = Path.home() / "lerobot/src"
+LEROBOT_SRC = Path(os.environ.get("LEROBOT_SRC", Path.home() / "lerobot/src")).expanduser()
 if str(LEROBOT_SRC) not in sys.path:
     sys.path.insert(0, str(LEROBOT_SRC))
 
@@ -27,13 +28,16 @@ from lerobot.robots.so_follower.config_so_follower import SOFollowerRobotConfig
 
 def parse_args():
     parser = argparse.ArgumentParser(description="ZMQ to LeRobot SO Follower bridge.")
-    parser.add_argument("--follower-port", default="/dev/ttyACM0", help="Serial port of the follower.")
+    parser.add_argument("--follower-port", default=os.environ.get("FOLLOWER_PORT"), help="Serial port of the follower.")
     parser.add_argument("--follower-type", choices=("so100_follower", "so101_follower"), default="so101_follower")
     parser.add_argument("--follower-id", default="sim_follower", help="Calibration id.")
     parser.add_argument("--action-port", type=int, default=5556, help="ZMQ port to listen on.")
-    parser.add_argument("--leader-ip", default="192.168.123.99", help="IP address of the PC running the leader.")
+    parser.add_argument("--leader-ip", default=os.environ.get("LEADER_IP"), help="IP address of the PC running the leader.")
     parser.add_argument("--no-calibrate", action="store_true", help="Skip calibration on connect.")
-    return parser.parse_args()
+    args = parser.parse_args()
+    if not (args.leader_ip or "").strip() or not (args.follower_port or "").strip():
+        parser.error("Set --leader-ip and --follower-port (or LEADER_IP and FOLLOWER_PORT).")
+    return args
 
 def make_follower(args):
     config = SOFollowerRobotConfig(
