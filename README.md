@@ -5,7 +5,15 @@
 
 ![왼쪽 골목에서 큐브를 관측한 예시. SmolVLA 출력 중 7개는 팔 자세를 갱신하고 1개는 골목 선택에 쓰입니다.](docs/figures/overview.svg)
 
-[실험 결과](#실험-결과) · [오프라인 테스트](#시뮬레이터-없이-확인하기) · [환경 설정](#내-pc에-맞게-경로-설정하기) · [주요 코드](#주요-코드)
+[시연 영상](#isaac-sim-시연) · [실험 결과](#실험-결과) · [오프라인 테스트](#시뮬레이터-없이-확인하기) · [환경 설정](#내-pc에-맞게-경로-설정하기) · [주요 코드](#주요-코드)
+
+## Isaac Sim 시연
+
+[![Go2가 갈림길을 살피는 시연을 YouTube에서 재생](https://i.ytimg.com/vi/VQtpHm_R9ak/mqdefault.jpg)](https://www.youtube.com/watch?v=VQtpHm_R9ak)
+
+**[전체 영상 보기 · 17분 39초](https://www.youtube.com/watch?v=VQtpHm_R9ak)** · [팔을 뻗어 살피는 장면](https://www.youtube.com/watch?v=VQtpHm_R9ak&t=25s) · [빨간 큐브를 두고 반대편으로 도는 장면](https://www.youtube.com/watch?v=VQtpHm_R9ak&t=529s)
+
+위쪽 화면에서 Go2의 진행 방향을, 왼쪽 아래 손목 카메라에서 벽 너머가 보이는 순간을 확인할 수 있습니다. 오른쪽 아래에는 전체 경로가 보입니다.
 
 ## 팔의 움직임과 주행 판단을 분리한 이유
 
