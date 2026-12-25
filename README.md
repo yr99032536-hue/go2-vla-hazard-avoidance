@@ -1,7 +1,7 @@
-<h1 align="center">Go2가 갈림길을 살피는 방법</h1>
+<h1 align="center">Go2 손목 카메라를 이용한 갈림길 위험 회피</h1>
 <p align="center"><strong>SmolVLA · SO-Arm 7축 · Isaac Sim 5.1 · ROS 2 Humble</strong></p>
 
-몸체가 코너를 돌기 전에 로봇팔을 뻗어 가려진 골목을 봅니다. 손목 카메라로 빨간 큐브를 발견하면 그쪽을 피하고, 반대쪽을 확인한 뒤 Go2가 이동합니다. 세 번의 갈림길을 통과하는 시뮬레이션 실험입니다.
+Go2가 갈림길 앞에 멈추면 SO-Arm을 뻗어 몸체 카메라로 볼 수 없는 코너 너머를 살핍니다. 손목 영상에 빨간 큐브가 보이는 쪽은 피하고, 반대편을 확인한 뒤 이동합니다. 한 회차에 갈림길 세 곳을 통과합니다.
 
 ![왼쪽 골목에서 큐브를 관측한 예시. SmolVLA 출력 중 7개는 팔 자세를 갱신하고 1개는 골목 선택에 쓰입니다.](docs/figures/overview.svg)
 
@@ -13,11 +13,11 @@
 
 **[전체 영상 보기 · 17분 39초](https://www.youtube.com/watch?v=VQtpHm_R9ak)** · [팔을 뻗어 살피는 장면](https://www.youtube.com/watch?v=VQtpHm_R9ak&t=25s) · [빨간 큐브를 두고 반대편으로 도는 장면](https://www.youtube.com/watch?v=VQtpHm_R9ak&t=529s)
 
-위쪽 화면에서 Go2의 진행 방향을, 왼쪽 아래 손목 카메라에서 벽 너머가 보이는 순간을 확인할 수 있습니다. 오른쪽 아래에는 전체 경로가 보입니다.
+상단은 Go2의 진행 방향, 왼쪽 아래는 손목 카메라, 오른쪽 아래는 전체 경로입니다. 몸체가 멈춰 있는 동안 손목 카메라가 먼저 벽 너머로 들어갑니다.
 
 ## 팔의 움직임과 주행 판단을 분리한 이유
 
-팔은 카메라가 코너 너머를 볼 때까지 계속 움직여야 합니다. 반면 주행 방향은 관측이 끝난 뒤에 정해야 합니다. 이 두 가지를 한 번의 모델 추론에서 얻기 위해 **7개 관절 목표에 골목 판정값 하나를 더했습니다.**
+팔을 움직이는 동안에는 관절 목표를 계속 갱신하고, 몸체는 관측이 끝날 때까지 기다립니다. SmolVLA가 한 번에 출력하는 8개 값 중 7개는 팔 자세에, 마지막 1개는 주행 방향을 결정하는 데 사용합니다.
 
 | 데이터 | 의미 | 사용처 |
 |---|---|---|
@@ -38,15 +38,13 @@
 
 ## 실험 결과
 
-기존 GUI 평가 기록에서 세 회차 모두 목적지에 도달했습니다. 각 갈림길의 좌우를 한 번씩 판정해 회차당 6개, 총 **18개 판정**이 실제 큐브 배치와 일치했습니다.
+같은 형태의 갈림길에서 빨간 큐브의 위치를 바꿔 세 번 주행했습니다. 세 회차 모두 목적지에 도달했고, 좌우 골목에 대한 **18개 판정이 모두 큐브 배치와 일치**했습니다.
 
 | 회차 | 큐브 위치 순서 | 방향 판정 일치 | 경로 검사 |
 |---|---|---:|---|
 | 1 | 오른쪽 → 오른쪽 → 왼쪽 | 6/6 | 통과 |
 | 2 | 왼쪽 → 왼쪽 → 왼쪽 | 6/6 | 통과 |
 | 3 | 오른쪽 → 왼쪽 → 오른쪽 | 6/6 | 통과 |
-
-세 회차는 동일한 유형의 가상 골목에서 큐브 위치를 바꾼 결과입니다. 다른 장애물이나 실제 로봇에서의 성공률은 이 실험으로 추정할 수 없습니다.
 
 ## 시뮬레이터 없이 확인하기
 
@@ -96,7 +94,7 @@ BINARY_TREE_VLA_ARM_POLICY=1 ./framework/scripts/run_binary_tree_vision_demo.sh 
 
 - 역방향 SO-101을 장착한 Go2의 URDF와 메시. 기본 URDF 경로는 `robot_models/assets/urdf/so101_7motor_reversed/go2_with_so101_7motor_reversed.urdf`입니다.
 - Go2 보행 정책의 원본 체크포인트와 여기서 내보낸 TorchScript 모델, 7개 관절 상태와 8개 출력값을 사용하는 SmolVLA 체크포인트
-- Isaac Sim의 Python 3.11에서 사용할 수 있게 별도로 빌드한 ROS 인터페이스. 아래의 일반 ROS 워크스페이스 빌드만으로는 이 인터페이스가 준비되지 않습니다.
+- Isaac Sim의 Python 3.11용 ROS 인터페이스. 아래 ROS 워크스페이스와 별도로 빌드해 `ISAAC_INTERFACE_ROOT`에 경로를 지정합니다.
 
 저장소 루트에서 시작해 `/path/to/` 부분을 실제 경로로 바꿉니다. 외부 로봇 작업 폴더를 쓰는 경우 `ROBOT_MODELS_ROOT`에 `src/sim`, `soarm_nbv`, `assets`를 포함한 경로를 지정합니다.
 
@@ -117,16 +115,15 @@ BINARY_TREE_VLA_ARM_POLICY=1 BINARY_TREE_MANUAL_ARM_TELEOP=0 \
   ./scripts/run_binary_tree_vision_demo.sh
 ```
 
-[실행 스크립트](framework/scripts/run_binary_tree_vision_demo.sh)는 모드를 지정하지 않으면 수동 조작으로 시작합니다. VLA 평가에는 위와 같이 모델 사용을 켜고 수동 조작을 끕니다. 시뮬레이션에는 Jetson 배포가 필요하지 않습니다.
+[실행 스크립트](framework/scripts/run_binary_tree_vision_demo.sh)의 기본 모드는 수동 조작입니다. VLA 평가에서는 `BINARY_TREE_VLA_ARM_POLICY=1`과 `BINARY_TREE_MANUAL_ARM_TELEOP=0`을 함께 설정합니다. 추론과 시뮬레이션은 로컬 PC에서 실행됩니다.
 
 ## 별도 실험 도구
 
 - 학습과 데이터 변환은 `LEROBOT_ENV` 또는 `LEROBOT_PYTHON`으로 실행 환경을 지정합니다. LeRobot 소스 체크아웃을 쓴다면 `LEROBOT_SRC`에 `src` 폴더를 지정합니다.
 - 오프라인 재생 평가는 `eval_hazard_policy_offline.py`에 `--policy-path`와 `--source`를 전달합니다.
-- RTAB-Map 및 창고 NBV 실험에는 저장소에 포함되지 않은 `run_warehouse_rtabmap.sh`, `generate_cluttered_warehouse.py` 등의 별도 파일이 필요합니다. 위의 영상 기반 VLA 실행기는 이 파일을 사용하지 않습니다.
+- RTAB-Map 및 창고 NBV 실험을 실행할 때는 `run_warehouse_rtabmap.sh`와 `generate_cluttered_warehouse.py`를 별도로 준비합니다.
 - 실제 Jetson에 파일을 전송할 때는 [별도 설정 안내](robot_models/soarm_nbv/jetson_tools/README.md)를 확인합니다.
 
 ## 참고 자료
 
 - [SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics](https://arxiv.org/abs/2506.01844)
-- 이 실험에서는 SmolVLA의 액션 벡터 끝에 골목 판정 신호를 추가했습니다.
